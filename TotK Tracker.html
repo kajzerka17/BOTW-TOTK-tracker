@@ -1,0 +1,424 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>TotK Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f3eee2;--panel:#fbf8f0;--panel2:#ece5d4;--fg:#1c2626;--mut:#5d6b69;--line:#d6cdb7;
+  --accent:#17837f;--accent-ink:#ffffff;--done:#7d9a86;--sel:#c2410c;
+  --tB:#c98a00;--tP:#2f6fb3;--tC:#c8412f;--tZ:#16907a;--tG:#7b4fb0;
+  --lr:#7a45b8;--tw:#1c2626;--tear:#d13e84;--grid:#d9d0ba;--mapbg:#ece5d3;--route:#c2410c;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1516;--panel:#162022;--panel2:#1d2a2c;--fg:#e6efec;--mut:#93a6a2;--line:#2c3b3d;
+  --accent:#4fd0c2;--accent-ink:#06201d;--done:#4d6a59;--sel:#ff9a5c;
+  --tB:#f0b429;--tP:#6aa9ee;--tC:#ff7a66;--tZ:#3fd0b4;--tG:#b48cf0;
+  --lr:#b48cf0;--tw:#e6efec;--tear:#ff7ab6;--grid:#243335;--mapbg:#111a1c;--route:#ff9a5c;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1516;--panel:#162022;--panel2:#1d2a2c;--fg:#e6efec;--mut:#93a6a2;--line:#2c3b3d;
+  --accent:#4fd0c2;--accent-ink:#06201d;--done:#4d6a59;--sel:#ff9a5c;
+  --tB:#f0b429;--tP:#6aa9ee;--tC:#ff7a66;--tZ:#3fd0b4;--tG:#b48cf0;
+  --lr:#b48cf0;--tw:#e6efec;--tear:#ff7ab6;--grid:#243335;--mapbg:#111a1c;--route:#ff9a5c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif;
+  padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+header.top h1{font-size:24px;letter-spacing:-.01em}
+header.top small{color:var(--mut);display:block;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:34px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.sm{padding:3px 8px;min-height:28px;font-size:12.5px}
+select.btn{padding-right:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.stat b{font:700 18px "Space Grotesk",Inter,sans-serif}
+.stat span{color:var(--mut);font-size:12px;margin-left:4px}
+.bar{height:5px;border-radius:3px;background:var(--panel2);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.codebox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px}
+.codebox textarea,.codebox input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.codebox .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.msg{color:var(--mut);font-size:12.5px}
+.msg.bad{color:var(--tC)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:0}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer;white-space:nowrap;color:var(--mut);font-weight:500}
+nav.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent);font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+.main{min-width:0}
+aside#note{position:sticky;top:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+aside#note h3{font-size:16px}
+aside#note .meta{color:var(--mut);font-size:12.5px;margin:3px 0 8px}
+aside#note textarea{width:100%;min-height:90px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+aside#note .acts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside#note{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:20;max-height:42vh;overflow:auto;border-radius:12px 12px 0 0;border-width:1px 0 0;
+    padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  aside#note textarea{min-height:44px;height:44px}
+  body{padding-bottom:210px}
+}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.filters input[type=search]{flex:1 1 160px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:34px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;cursor:pointer;font-size:12.5px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.area{margin-bottom:12px}
+.area h3{font-size:14px;display:flex;justify-content:space-between;padding:4px 2px;color:var(--mut);border-bottom:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:8px;padding:6px 6px;border-bottom:1px solid var(--line);border-radius:6px;cursor:pointer;min-width:0}
+.item:hover{background:var(--panel)}
+.item.sel{background:var(--panel2);outline:2px solid var(--accent);outline-offset:-2px}
+.item input{width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.item .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.item.done .nm{text-decoration:line-through;color:var(--mut)}
+.item .co{color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:11px;border-radius:4px;padding:1px 6px;border:1px solid currentColor;white-space:nowrap}
+.tB{color:var(--tB)}.tP{color:var(--tP)}.tC{color:var(--tC)}.tZ{color:var(--tZ)}.tG{color:var(--tG)}.tL{color:var(--lr)}.tS{color:var(--mut)}
+.nd{width:7px;height:7px;border-radius:50%;background:var(--sel);flex:none}
+.empty{color:var(--mut);padding:14px 4px}
+.mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.maptools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
+.mapbox{position:relative;touch-action:none;border-radius:8px;overflow:hidden;background:var(--mapbg);aspect-ratio:5/4;max-height:78vh;width:100%}
+.mapbox svg{display:block;width:100%;height:100%;cursor:grab}
+.mapbox svg:active{cursor:grabbing}
+.mapinfo{font-size:12.5px;color:var(--mut);margin-top:6px;min-height:18px}
+.zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+.zb button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.rt{display:grid;gap:12px}
+.rl{counter-reset:s}
+.rl .item .n{font:600 12px "Space Grotesk",sans-serif;width:26px;text-align:center;color:var(--accent-ink);background:var(--accent);border-radius:999px;flex:none;padding:1px 0}
+.rl .item.next{border-left:4px solid var(--route)}
+.sum{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--mut)}
+.sum b{color:var(--fg)}
+.foot{margin-top:18px;color:var(--mut);font-size:12px}
+.foot a{color:var(--accent)}
+.sr{position:absolute;left:-9999px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div><h1>Tears of the Kingdom Tracker</h1><small id="sub">Shrines · Lightroots · Skyview Towers · Memories</small></div>
+  <div class="tools">
+    <button class="btn" id="bcode">Save code</button>
+    <select class="btn" id="theme" aria-label="Theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    <select class="btn" id="accent" aria-label="Accent"><option value="teal">Zonai teal</option><option value="gold">Gold</option><option value="blue">Sheikah blue</option><option value="red">Gloom red</option><option value="green">Korok green</option></select>
+  </div>
+</header>
+<div class="stats" id="stats"></div>
+<section class="codebox" id="codebox" hidden>
+  <div class="msg">Your progress as a code. Copy it to keep a backup or move to another device, then paste it below and load it. Notes are not part of the code.</div>
+  <textarea id="codeout" rows="3" readonly spellcheck="false" aria-label="Your save code"></textarea>
+  <div class="row"><button class="btn sm pri" id="ccopy">Copy code</button><span class="msg" id="cmsg"></span></div>
+  <div class="row"><input id="codein" placeholder="Paste a TOTK1- code here" spellcheck="false" aria-label="Code to load"><button class="btn sm" id="cload">Load code</button></div>
+  <div class="row"><button class="btn sm" id="creset">Reset all progress</button><span class="msg" id="rmsg"></span><span class="msg" id="sync" style="margin-left:auto"></span></div>
+</section>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<div class="layout">
+  <main class="main" id="main"></main>
+  <aside id="note" aria-live="polite"></aside>
+</div>
+<p class="foot">Coordinates are in-game (x, y, z) values from the map. Data compiled from
+<a href="https://www.thonky.com/zelda-tears-of-the-kingdom/list-of-shrines" target="_blank" rel="noopener">Thonky</a>,
+<a href="https://samurai-gamers.com/zelda-tears-of-the-kingdom/underground-root-list/" target="_blank" rel="noopener">Samurai Gamers</a> and
+<a href="https://www.nintendolife.com/guides/zelda-tears-of-the-kingdom-all-skyview-tower-locations" target="_blank" rel="noopener">Nintendo Life</a>.
+Tower and tear positions are approximate.</p>
+</div>
+
+<script id="core">
+/*CORE_START*/
+const D={"S":[["Anedamimik","East Necluda",4224,-2191,-9,"P",0],["Apogek","Lanayru Great Spring",3889,-220,163,"P",0],["Bamitok","East Necluda",-3094,-3209,82,"B",0],["Chichim","Gerudo Desert",-3211,-3007,-49,"B",0],["Domizuin","Akkala Highlands",3307,1444,426,"P",0],["Ekochiu","Great Hyrule Forest",1063,1283,45,"P",0],["En-oma","Lake Hylia",111,-2511,-88,"B",0],["Eshos","West Necluda",1562,-1944,157,"C",0],["Eutoum","Hebra Mountains",-3506,3570,387,"G",0],["Ga-ahisas","Tabantha Frontier",-3596,961,1699,"B",1],["Ganos","Tabantha Frontier",-3370,466,1695,"B",1],["Gasas","Tabantha Frontier",-4155,97,40,"P",0],["Gatakis","Tabantha Frontier",-3647,1807,168,"P",0],["Gatanisis","Akkala Highlands",4498,825,95,"P",0],["Gemimik","Akkala Highlands",4513,2116,1,"P",0],["Gikaku","Akkala Sea",4506,2164,1155,"B",1],["Gutanbac","Great Sky Island",709,-1381,1584,"P",1],["Igashuk","Akkala Sea",4654,3712,131,"B",0],["Igoshon","Lanayru Great Spring",3480,667,1325,"P",1],["Ihen-a","Lanayru Great Spring",3787,577,486,"P",0],["Ijo-o","Hebra Mountains",-3860,2682,702,"P",1],["Ikatak","Tabantha Frontier",-3950,1138,112,"B",0],["In-Isa","Great Sky Island",27,-1503,1408,"P",1],["Irasak","Gerudo Desert",-4159,-3824,28,"B",0],["Ishodag","Hyrule Field",-880,419,49,"Z",0],["Ishokin","Faron Grasslands",-566,-3524,129,"B",0],["Isisim","Eldin Canyon",1842,2844,363,"G",0],["Iun-orok","Tabantha Frontier",-3538,853,-133,"P",0],["Jikais","Mount Lanayru",4263,-1666,181,"P",0],["Jinodok","Central Hyrule",-1257,-1487,1008,"B",1],["Jiosin","Hyrule Field",-240,-370,27,"P",0],["Jiotak","Eldin Canyon",1833,3179,257,"B",0],["Jirutagumac","Lanayru Great Spring",2916,533,951,"Z",1],["Jiukoum","Faron Grasslands",867,-2279,141,"P",0],["Jochi-ihiga","Akkala Highlands",3809,1220,92,"B",0],["Jochi-iu","Deep Akkala",4346,2875,165,"P",0],["Jochisiu","West Necluda",933,-1895,29,"B",0],["Jogou","Mount Lanayru",3346,-1187,57,"B",0],["Jojon","Hyrule Field",1209,322,27,"G",0],["Joju-u-u","West Necluda",1516,-3576,142,"P",0],["Joku-u","Faron Grasslands",1375,-3339,429,"B",1],["Joku-usin","Faron Grasslands",1074,-3347,786,"G",1],["Joniu","Lanayru Great Spring",2918,494,152,"B",0],["Jonsau","Lanayru Wetlands",1744,17,25,"P",0],["Josiu","West Necluda",1759,-1208,924,"B",1],["Kadaunar","Eldin Canyon",1879,1202,1251,"P",1],["Kahatanaum","Hebra Mountains",-3286,3425,1347,"B",1],["Kamatukis","Deep Akkala",3429,3356,71,"P",0],["Kamizun","Hyrule Field",-177,-1557,23,"G",0],["Karahatag","Gerudo Desert",-3726,-3625,43,"P",0],["Kikakin","Great Hyrule Forest",-397,2738,287,"P",0],["Kimayat","Eldin Canyon",2855,3629,238,"G",0],["Kisinona","Eldin Canyon",2567,1245,173,"P",0],["Kitawak","Gerudo Highlands",-1527,-2927,321,"P",0],["Kiuyoyou","Great Hyrule Forest",-1106,2086,104,"P",0],["Kudanisar","Gerudo Desert",-4159,-2145,48,"P",0],["Kumamayn","East Necluda",2855,-2856,1212,"B",1],["Kurakat","Lanayru Great Spring",2358,-509,156,"B",0],["Kyokugon","Hyrule Field",710,-1550,6,"P",0],["Kyononis","Hyrule Field",-205,451,21,"C",0],["Makasura","West Necluda",1770,-1050,166,"Z",0],["Makurukis","Hyrule Ridge",-2847,629,233,"C",0],["Maoikes","Lanayru Wetlands",2277,150,79,"B",0],["Marakuguc","Eldin Canyon",1761,2508,437,"P",0],["Marari-in","Necluda Sea",4634,-3713,18,"B",0],["Mayachideg","Eldin Canyon",3061,1823,216,"G",0],["Mayachin","Hyrule Field",-705,-869,31,"Z",0],["Mayahisik","East Necluda",3731,-2058,189,"B",0],["Mayak","Eldin Mountains",1270,3720,106,"P",0],["Mayam","Great Hyrule Forest",344,2816,1820,"B",1],["Mayamats","Gerudo Highlands",-4637,-1514,452,"P",0],["Mayanas","Lanayru Sea",4613,-947,1790,"P",1],["Mayaotaki","Hebra Mountains",-825,3534,234,"B",0],["Mayasiar","Gerudo Highlands",-3545,-320,1965,"B",1],["Mayatat","Gerudo Desert",-3290,-2512,24,"Z",0],["Mayaumekis","Hebra Mountains",-2947,3051,897,"P",1],["Mayausiy","Tabantha Frontier",-1169,2602,-83,"P",0],["Minetak","Eldin Mountains",388,3495,66,"B",0],["Miryotanog","Gerudo Desert",-4679,-3086,54,"G",0],["Mogawak","Lanayru Great Spring",3299,424,112,"P",0],["Mogisari","Akkala Sea",4656,3509,1010,"P",1],["Momosik","Eldin Canyon",2959,2758,524,"B",0],["Morok","Lanayru Wetlands",1179,-778,133,"Z",0],["Moshapin","Eldin Canyon",2680,1902,131,"B",0],["Motsusis","Gerudo Highlands",-1795,-3485,45,"B",0],["Musanokir","Great Hyrule Forest",408,2133,144,"P",0],["Nachoyah","Great Sky Island",388,-1660,2299,"P",1],["Natak","Akkala",3671,1484,1158,"B",1],["Ninjis","Great Hyrule Forest",353,1891,178,"B",0],["Nouda","Tabantha Frontier",-2318,2201,173,"G",0],["O-ogim","East Necluda",2754,-1102,99,"B",0],["Orochium","Tabantha Frontier",-1638,2643,239,"P",0],["Oromuwak","Tabantha Frontier",-3061,1623,244,"Z",0],["Oshozan-u","Hebra Mountains",-1402,3677,287,"P",0],["Otak","Hebra Mountains",-4392,3714,212,"G",0],["Otutsum","Gerudo Highlands",-4468,-670,509,"B",0],["Pupunke","Great Hyrule Forest",611,2216,163,"B",0],["Rakakudaj","Gerudo Highlands",-2036,-1854,65,"B",0],["Rakashog","Gerudo Highlands",-1716,-2118,1149,"Z",1],["Rasitakiwak","Akkala Highlands",4166,1323,229,"G",0],["Rasiwak","Akkala Sea",4664,3262,2,"P",0],["Ren-iz","Hyrule Field",744,823,81,"P",0],["Riogok","Hyrule Field",-1440,-1616,89,"P",0],["Rotsumamu","Gerudo Highlands",-3405,-1356,335,"P",0],["Runakit","Hyrule Ridge",-2532,1169,177,"P",0],["Rutafu-um","Hebra Mountains",-2997,3107,513,"B",0],["Sahirow","Hebra Mountains",-3352,2384,360,"P",0],["Sakunbomar","Great Hyrule Forest",164,2310,179,"B",0],["Sepapa","Hyrule Field",219,1082,28,"P",0],["Serutabomac","Hyrule Field",-179,1170,280,"P",0],["Sibajitak","Eldin Canyon",2399,3274,402,"P",0],["Sifumim","East Necluda",2826,-3271,78,"G",0],["Sihajog","Lanayru Great Spring",4544,-845,1121,"B",1],["Sikukuu","Eldin Mountains",699,2793,226,"P",0],["Simosiwak","Great Hyrule Forest",163,1972,759,"G",1],["Sinakawak","Hyrule Ridge",-1413,756,89,"Z",0],["Sinatanika","Akkala Highlands",3843,2299,48,"C",0],["Sisuran","Hebra Mountains",-2570,3352,242,"B",0],["Sitsum","Death Mountain",2369,2595,790,"Z",0],["Siwakama","Gerudo Desert",-2445,-3345,41,"P",0],["Siyamotsus","Gerudo Highlands",-1794,-3295,1011,"P",1],["Sonapan","Hyrule Ridge",-1921,-357,228,"P",0],["Soryotanog","Gerudo Desert",-3881,-2961,123,"P",0],["Suariwak","Gerudo Highlands",-2523,-1770,131,"B",0],["Susub","West Necluda",348,-2051,-26,"B",0],["Susuyai","Hyrule Field",-785,-434,18,"Z",0],["Tadarok","Hyrule Field",-1082,-2187,129,"P",0],["Tajikats","Hyrule Field",346,-1013,16,"P",0],["Taki-ihaban","Hyrule Ridge",-1816,1190,147,"B",0],["Taninoud","Hebra Mountains",-1801,3406,949,"B",1],["Taunhiy","Hyrule Ridge",-2400,824,615,"C",1],["Tauyosipun","Hebra Mountains",-4539,2881,262,"P",0],["Tenbez","Hebra Mountains",-964,3540,1011,"P",1],["Teniten","Hyrule Field",-75,-1115,21,"C",0],["Tenmaten","Hyrule Field",-602,1553,-14,"B",0],["Timawak","Eldin Canyon",1800,1642,311,"P",0],["Tokiy","West Necluda",2312,-2372,-29,"B",0],["Tsutsu-um","Hyrule Field",-1423,-1349,68,"P",0],["Tukarok","Lanayru Wetlands",916,-253,34,"P",0],["Turakamik","Gerudo Desert",-2658,-2236,67,"P",0],["Turakawak","Tabantha Frontier",-3497,-197,66,"P",0],["Ukoojisi","West Necluda",1458,-2164,585,"B",1],["Ukouh","Great Sky Island",274,-913,1460,"P",1],["Usazum","Hyrule Ridge",-2139,-873,93,"B",0],["Utojis","East Necluda",1217,-2530,95,"B",0],["Utsushok","Faron Grasslands",669,-3358,72,"P",0],["Wao-os","Hebra Mountains",-4053,2002,183,"P",0],["Yamiyo","Hyrule Field",322,464,28,"C",0],["Yansamin","East Necluda",2350,-1782,1475,"G",1],["Yomizuk","Lanayru Great Spring",4414,-612,34,"B",0],["Zakusu","Mount Lanayru",3527,-1482,168,"G",0],["Zanmik","East Necluda",3469,-2182,148,"P",0]],"L":[["Kimimadena","Anedamimik","East Necluda",4234,-2176,-521],["Kegopa","Apogek","Lanayru Great Spring",3887,-215,-608],["Kotimab","Bamitok","East Necluda",-3094,-3209,null],["Mihcihc","Chichim","Gerudo Desert",-3211,-3005,-470],["Niuzimod","Domizuin","Akkala Highlands",3302,1442,-790],["Uihcoke","Ekochiu","Great Hyrule Forest",1063,1281,-495],["Amo-ne","En-oma","Lake Hylia",102,-2518,-414],["Sohse","Eshos","West Necluda",1563,-1943,-464],["Muotue","Eutoum","Hebra Mountains",-3507,3569,-826],["Sasag","Gasas","Tabantha Frontier",-4154,97,-489],["Sikatag","Gatakis","Tabantha Frontier",-3652,1806,-417],["Sisinatag","Gatanisis","Akkala Highlands",4497,827,-535],["Kimimeg","Gemimik","Akkala Highlands",4512,2115,-453],["Kuhsagi","Igashuk","Akkala Sea",4654,3732,-400],["A-nehi","Ihen-a","Lanayru Great Spring",3785,578,-926],["Kataki","Ikatak","Tabantha Frontier",-3951,1139,-551],["Kasari","Irasak","Gerudo Desert",-4158,-3826,-478],["Gadohsi","Ishodag","Hyrule Field",-878,423,-497],["Nikohsi","Ishokin","Faron Grasslands",-564,-3524,-574],["Misisi","Isisim","Eldin Canyon",1842,2843,-838],["Koro-nui","Iun-orok","Tabantha Frontier",-3538,851,-576],["Siakij","Jikais","Mount Lanayru",4267,-1672,-628],["Nisoij","Jiosin","Hyrule Field",-240,-372,-478],["Katoij","Jiotak","Eldin Canyon",1835,3181,-838],["Muokuij","Jiukoum","Faron Grasslands",867,-2276,-556],["Agihi-ihcoj","Jochi-ihiga","Akkala Highlands",3811,1219,-536],["Ui-ihcoj","Jochi-iu","Deep Akkala",4346,2877,-608],["Uisihcoj","Jochisiu","West Necluda",918,-1900,-461],["Uogoj","Jogou","Mount Lanayru",3345,-1185,-610],["Nojoj","Jojon","Hyrule Field",1202,330,-574],["U-u-ujoj","Joju-u-u","West Necluda",1514,-3577,-529],["Uinoj","Joniu","Lanayru Great Spring",2918,508,-795],["Uasnoj","Jonsau","Lanayru Wetlands",1742,18,-459],["Sikutamak","Kamatukis","Deep Akkala",3429,3356,null],["Nuzimak","Kamizun","Hyrule Field",-178,-1559,-473],["Gataharak","Karahatag","Gerudo Desert",-3728,-3624,-494],["Nikakik","Kikakin","Great Hyrule Forest",-396,2729,-725],["Tayamik","Kimayat","Eldin Canyon",2864,3639,-685],["Anonisik","Kisinona","Eldin Canyon",2567,1245,null],["Kawatik","Kitawak","Gerudo Highlands",-1531,-2928,-731],["Uoyoyuik","Kiuyoyou","Great Hyrule Forest",-1110,2087,-554],["Rasinaduk","Kudanisar","Gerudo Desert",-4159,-2145,null],["Takaruk","Kurakat","Lanayru Great Spring",2359,-506,-589],["Nogukoyk","Kyokugon","Hyrule Field",710,-1550,null],["Sinonoyk","Kyononis","Hyrule Field",-204,450,-472],["Arusakam","Makasura","West Necluda",1739,-1057,-61],["Sikurukam","Makurukis","Hyrule Ridge",-2846,630,-621],["Sekioam","Maoikes","Lanayru Wetlands",2276,148,-501],["Cugukaram","Marakuguc","Eldin Canyon",1763,2510,-719],["Ni-iraram","Marari-in","Necluda Sea",4630,-3711,-506],["Gedihcayam","Mayachideg","Eldin Canyon",3060,1825,-662],["Nihcayam","Mayachin","Hyrule Field",-705,-867,-481],["Kisihayam","Mayahisik","East Necluda",3728,-2059,-665],["Kayam","Mayak","Eldin Mountains",1269,3733,-553],["Stamayam","Mayamats","Gerudo Highlands",-4638,-1512,-890],["Ikatoayam","Mayaotaki","Hebra Mountains",-849,3534,-636],["Tatayam","Mayatat","Gerudo Desert",-3291,-2511,-475],["Yisuayam","Mayausiy","Tabantha Frontier",-1167,2602,-350],["Katenim","Minetak","Eldin Mountains",394,3483,-594],["Gonatoyrim","Miryotanog","Gerudo Desert",-4681,-3086,-503],["Kawagom","Mogawak","Lanayru Great Spring",3295,421,-749],["Kisomom","Momosik","Eldin Canyon",2961,2758,-963],["Korom","Morok","Lanayru Wetlands",1180,-778,-500],["Nipahsom","Moshapin","Eldin Canyon",2679,1903,-688],["Sisustom","Motsusis","Gerudo Highlands",-1795,-3497,-477],["Rikonasum","Musanokir","Great Hyrule Forest",406,2134,-592],["Sijnin","Ninjis","Great Hyrule Forest",355,1892,-625],["Aduon","Nouda","Tabantha Frontier",-2317,2200,-781],["Migo-o","O-ogim","East Necluda",2755,-1088,-54],["Muihcoro","Orochium","Tabantha Frontier",-1637,2642,-685],["Kawumoro","Oromuwak","Tabantha Frontier",-3077,1615,-687],["U-nazohso","Oshozan-u","Hebra Mountains",-1403,3678,-712],["Kato","Otak","Hebra Mountains",-4389,3713,-702],["Mustuto","Otutsum","Gerudo Highlands",-4469,-672,-949],["Eknupup","Pupunke","Great Hyrule Forest",622,2211,-611],["Jadukakar","Rakakudaj","Gerudo Highlands",-2037,-1852,-504],["Kawikatisar","Rasitakiwak","Akkala Highlands",4166,1321,-673],["Kawisar","Rasiwak","Akkala Sea",4659,3249,-454],["Zi-ner","Ren-iz","Hyrule Field",758,824,-531],["Kogoir","Riogok","Hyrule Field",-1442,-1616,-538],["Umamustor","Rotsumamu","Gerudo Highlands",-3406,-1368,-77],["Tikanur","Runakit","Hyrule Ridge",-2529,1170,-623],["Mu-ufatur","Rutafu-um","Hebra Mountains",-2998,3100,-1006],["Worihas","Sahirow","Hebra Mountains",-3353,2385,-802],["Ramobnukas","Sakunbomar","Great Hyrule Forest",166,2321,-625],["Apapes","Sepapa","Hyrule Field",221,1084,-474],["Camobatures","Serutabomac","Hyrule Field",-178,1169,-515],["Katijabis","Sibajitak","Eldin Canyon",2400,3276,-844],["Mimufis","Sifumim","East Necluda",2827,-3261,-527],["Uukukis","Sikukuu","Eldin Mountains",697,2792,-671],["Kawakanis","Sinakawak","Hyrule Ridge",-1415,756,-538],["Akinatanis","Sinatanika","Akkala Highlands",3841,2302,-488],["Narusis","Sisuran","Hebra Mountains",-2558,3354,-690],["Mustis","Sitsum","Death Mountain",2369,2595,null],["Amakawis","Siwakama","Gerudo Desert",-2439,-3343,-465],["Napanos","Sonapan","Hyrule Ridge",-1921,-359,-635],["Gonatoyros","Soryotanog","Gerudo Desert",-3882,-2963,-434],["Kawiraus","Suariwak","Gerudo Highlands",-2525,-1769,-713],["Busus","Susub","West Necluda",345,-2053,-471],["Iayusus","Susuyai","Hyrule Field",-785,-433,-469],["Koradat","Tadarok","Hyrule Field",-1079,-2180,-562],["Stakijat","Tajikats","Hyrule Field",343,-1008,-468],["Nabahi-ikat","Taki-ihaban","Hyrule Ridge",-1829,1196,-723],["Nupisoyuat","Tauyosipun","Hebra Mountains",-4537,2879,-707],["Netinet","Teniten","Hyrule Field",-73,-1115,-471],["Netamnet","Tenmaten","Hyrule Field",-595,1549,-599],["Kawamit","Timawak","Eldin Canyon",1799,1640,-749],["Yikot","Tokiy","West Necluda",2303,-2378,-617],["Mu-ustust","Tsutsu-um","Hyrule Field",-1423,-1351,-517],["Korakut","Tukarok","Lanayru Wetlands",915,-250,-481],["Kimakarut","Turakamik","Gerudo Desert",-2656,-2237,-488],["Kawakarut","Turakawak","Tabantha Frontier",-3485,-214,-516],["Muzasu","Usazum","Hyrule Ridge",-2138,-874,-542],["Sijotu","Utojis","East Necluda",1218,-2543,-612],["Kohsustu","Utsushok","Faron Grasslands",669,-3358,null],["So-oaw","Wao-os","Hebra Mountains",-4057,1989,-674],["Oyimay","Yamiyo","Hyrule Field",333,469,-479],["Kuzimoy","Yomizuk","Lanayru Great Spring",4414,-613,-513],["Usukaz","Zakusu","Mount Lanayru",3526,-1482,-612],["Kimnaz","Zanmik","East Necluda",3469,-2181,-594]],"T":[["Eldin Canyon","Eldin Canyon",1648,1220,225],["Gerudo Canyon","Gerudo Highlands",-2415,-2186,301],["Gerudo Highlands","Gerudo Highlands",-3944,-1329,428],["Hyrule Field","Hyrule Field",-753,-1019,64],["Lindor's Brow","Hyrule Ridge",-1894,1230,290],["Lookout Landing","Hyrule Field",-293,137,25],["Mount Lanayru","Mount Lanayru",3869,-1313,531],["Pikida Stonegrove","Hebra Mountains",-2318,3066,443],["Popla Foothills","West Necluda",602,-2119,98],["Rabella Wetlands","East Necluda",2412,-2783,217],["Rospro Pass","Hebra Mountains",-3662,2369,231],["Sahasra Slope","West Necluda",1357,-1161,160],["Thyphlo Ruins","Great Hyrule Forest",343,3133,180],["Ulri Mountain","Akkala Highlands",3493,2019,188],["Upland Zorana","Lanayru Great Spring",2858,582,379]],"M":[[1,"The Master Sword's Power","story",0,"","","","",""],[2,"The Awakening","story",0,"","","","",""],[3,"Where Am I?","tear",1,"Near New Serenne Stable, Hyrule Field",-1410,963,124,"Rauru"],[4,"An Unfamiliar World","tear",2,"North of the road between Rito Village and Snowfield Stable, Tabantha Hills",-2548,1888,319,"Castle"],[5,"Mineru's Counsel","tear",3,"Southeast of Eldin Canyon Skyview Tower, Trilby Valley",1828,734,90,"Purah Pad"],[6,"The Gerudo Assault","tear",4,"West of Sahasra Slope Skyview Tower, Batrea Lake",692,-1307,53,"Sand seal"],[7,"A Show of Fealty","tear",5,"Northwest of Gerudo Canyon Skyview Tower, Great Cliffs",-3175,-1700,419,"Ganondorf"],[8,"Zelda and Sonia","tear",6,"Illumeni Plateau, southwest of Tabantha Bridge Stable",-3096,-80,211,"Queen Sonia"],[9,"Sonia Is Caught by Treachery","tear",7,"Southeast of Rabella Wetlands Skyview Tower, near Lurelin Village",3322,-3565,5,"Dagger"],[10,"Birth of the Demon King","tear",8,"North of Snowfield Stable and Orochium Shrine, Tabantha Tundra",-1862,3623,237,"Demon King"],[11,"The Demon King's Army","story",0,"","","","",""],[12,"The Sage's Vow","tear",9,"Northeast of Mount Lanayru Skyview Tower, Talus Plateau",4467,-301,75,"Secret stone"],[13,"A King's Duty","tear",10,"West side of Lake Hylia, visible from Popla Foothills Skyview Tower",-651,-2681,68,"Headstone"],[14,"The Imprisoning War","story",0,"","","","",""],[15,"A Master Sword in Time","tear",11,"East of Thyphlo Ruins, Eldin Mountains",889,2951,363,"Sword"],[16,"Critical Decisions","story",0,"","","","",""],[17,"Tears of the Dragon","tear",12,"Centre of the spiral coastline, Rist Peninsula (unlocks after the other 11 tears)",4530,2142,1,"None"],[18,"Zelda's Wish","story",0,"","","","",""]]};
+const SHRINE_TYPE={B:"Rauru's Blessing",P:"Puzzle",C:"Combat Training",Z:"Zonai Device Tutorial",G:"Proving Grounds"};
+const CATS=[["s",D.S.length],["l",D.L.length],["t",D.T.length],["m",D.M.length]];
+const NAME={s:i=>D.S[i][0],l:i=>D.L[i][0],t:i=>D.T[i][0],m:i=>D.M[i][0]+""};
+function ids(){const a=[];for(const [k,n] of CATS)for(let i=0;i<n;i++)a.push(k+":"+(k==="m"?D.M[i][0]:D[k.toUpperCase()][i][0]));return a}
+const IDS=ids();
+function b64u(bytes){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64u(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const s=atob(t),o=new Uint8Array(s.length);for(let i=0;i<s.length;i++)o[i]=s.charCodeAt(i);return o}
+function chk(bytes,n){let c=7;for(let i=0;i<n;i++)c=(c*31+bytes[i])&255;return c}
+function encode(done){const nb=Math.ceil(IDS.length/8),by=new Uint8Array(nb+1);
+  IDS.forEach((id,i)=>{if(done.has(id))by[i>>3]|=1<<(i&7)});by[nb]=chk(by,nb);return "TOTK1-"+b64u(by)}
+function decode(code){code=String(code||"").replace(/\s+/g,"");
+  if(!/^TOTK1-[A-Za-z0-9_-]+$/.test(code))return{ok:false,err:"That is not a TOTK1 code."};
+  let by;try{by=unb64u(code.slice(6))}catch(e){return{ok:false,err:"The code could not be read."}}
+  const nb=Math.ceil(IDS.length/8);
+  if(by.length!==nb+1)return{ok:false,err:"The code has the wrong length."};
+  if(by[nb]!==chk(by,nb))return{ok:false,err:"The code is damaged (checksum failed)."};
+  for(let i=IDS.length;i<nb*8;i++)if(by[i>>3]&(1<<(i&7)))return{ok:false,err:"The code is damaged."};
+  const set=new Set();IDS.forEach((id,i)=>{if(by[i>>3]&(1<<(i&7)))set.add(id)});return{ok:true,set}}
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function pathLen(start,order){let L=0,p=start;for(const q of order){L+=dist(p,q.p);p=q.p}return L}
+// pts: [{id,p:[x,y]}], start:[x,y]. Nearest neighbour then 2-opt (open path, fixed start).
+function planRoute(pts,start){
+  const rest=pts.slice(),order=[];let cur=start;
+  while(rest.length){let bi=0,bd=Infinity;for(let i=0;i<rest.length;i++){const d=dist(cur,rest[i].p);if(d<bd){bd=d;bi=i}}
+    const q=rest.splice(bi,1)[0];order.push(q);cur=q.p}
+  const n=order.length,pos=i=>i<0?start:order[i].p;
+  let improved=true,pass=0;
+  while(improved&&pass++<60){improved=false;
+    for(let i=0;i<n-1;i++)for(let j=i+1;j<n;j++){
+      const a=pos(i-1),b=order[i].p,c=order[j].p,d=j+1<n?order[j+1].p:null;
+      const delta=dist(a,c)+(d?dist(b,d):0)-dist(a,b)-(d?dist(c,d):0);
+      if(delta<-1e-9){let l=i,r=j;while(l<r){const t=order[l];order[l]=order[r];order[r]=t;l++;r--}improved=true}}}
+  return{order,len:pathLen(start,order)}}
+/*CORE_END*/
+</script>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=v=>v==null||v===""?"":String(v);
+const co=(x,y,z)=>x+", "+y+(z!=null&&z!==""?", "+z:"");
+// ---- items
+const ITEMS=[];const BY={};
+D.S.forEach(r=>{const it={id:"s:"+r[0],k:"s",name:r[0]+" Shrine",area:r[1],x:r[2],y:r[3],z:r[4],type:r[5],sky:!!r[6]};ITEMS.push(it)});
+D.L.forEach(r=>{ITEMS.push({id:"l:"+r[0],k:"l",name:r[0]+" Lightroot",area:r[2],x:r[3],y:r[4],z:r[5],above:r[1]+" Shrine"})});
+D.T.forEach(r=>{ITEMS.push({id:"t:"+r[0],k:"t",name:r[0]+" Skyview Tower",area:r[1],x:r[2],y:r[3],z:r[4]})});
+D.M.forEach(r=>{ITEMS.push({id:"m:"+r[0],k:"m",n:r[0],name:r[1],kind:r[2],tear:r[3],where:r[4],x:r[5]===""?null:r[5],y:r[6]===""?null:r[6],z:r[7]===""?null:r[7],glyph:r[8]})});
+ITEMS.forEach(it=>BY[it.id]=it);
+// ---- state
+const KEY="totk-tracker-v1";
+let S={done:new Set(),notes:{},tab:"shrines",sel:null,last:null,ts:0,theme:"auto",accent:"teal",
+  f:{q:"",type:"",layer:"",status:""},map:{surface:true,sky:true,depths:false,towers:true,tears:true,missing:false},
+  route:{set:"surface",type:"",start:"t:Lookout Landing"}};
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(!j)return;
+  if(typeof j.code==="string"){const d=decode(j.code);if(d.ok)S.done=d.set}
+  if(j.notes&&typeof j.notes==="object")for(const k in j.notes)if(BY[k]&&typeof j.notes[k]==="string")S.notes[k]=j.notes[k].slice(0,600);
+  if(typeof j.ts==="number")S.ts=j.ts;
+  for(const k of["theme","accent","last"])if(typeof j[k]==="string")S[k]=j[k];
+  if(j.tab&&["shrines","lightroots","towers","memories","map","route"].includes(j.tab))S.tab=j.tab;
+  if(j.route&&typeof j.route==="object"){for(const k of["set","type","start"])if(typeof j.route[k]==="string")S.route[k]=j.route[k]}
+  }catch(e){}}
+function persist(touch){if(touch)S.ts=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify({code:encode(S.done),notes:S.notes,ts:S.ts,theme:S.theme,accent:S.accent,last:S.last,tab:S.tab,route:S.route}))}catch(e){}
+  if(touch)queueSync()}
+// ---- theme
+const ACC={teal:["#17837f","#4fd0c2","#ffffff","#06201d"],gold:["#9a6b00","#f0b429","#ffffff","#2a1d00"],blue:["#2563a8","#6aa9ee","#ffffff","#06182e"],red:["#b4382a","#ff7a66","#ffffff","#2e0b07"],green:["#3f7d2c","#8fd16a","#ffffff","#0f2208"]};
+function applyTheme(){const r=document.documentElement;
+  if(S.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);
+  let dark=S.theme==="dark";if(S.theme==="auto"){try{dark=matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}}
+  const a=ACC[S.accent]||ACC.teal;r.style.setProperty("--accent",dark?a[1]:a[0]);r.style.setProperty("--accent-ink",dark?a[3]:a[2])}
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme)}catch(e){}
+// ---- counts
+function counts(){const c={s:0,l:0,t:0,m:0};for(const id of S.done)c[id[0]]++;return c}
+function renderStats(){const c=counts(),T=Object.fromEntries(CATS);
+  const lab={s:"Shrines",l:"Lightroots",t:"Skyview Towers",m:"Memories"};
+  $("#stats").innerHTML=["s","l","t","m"].map(k=>'<div class="stat"><b>'+c[k]+'</b><span>/ '+T[k]+" "+lab[k]+'</span><div class="bar"><i style="width:'+(100*c[k]/T[k]).toFixed(1)+'%"></i></div></div>').join("")}
+// ---- tabs
+const TABS=[["shrines","Shrines"],["lightroots","Lightroots"],["towers","Towers"],["memories","Memories"],["map","Map"],["route","Route"]];
+function renderTabs(){$("#tabs").innerHTML=TABS.map(t=>'<button role="tab" data-t="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+"</button>").join("")}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;S.tab=b.dataset.t;persist();renderTabs();renderMain()});
+// ---- toggle / select
+function toggle(id){if(S.done.has(id)){S.done.delete(id)}else{S.done.add(id);S.last=id}persist(true);renderStats();renderMain(true);renderNote();updateCode()}
+function select(id){S.sel=id;renderNote();document.querySelectorAll(".item.sel").forEach(n=>n.classList.remove("sel"));
+  const n=document.querySelector('.item[data-id="'+CSS.escape(id)+'"]');if(n)n.classList.add("sel");if(mapView)mapView.draw()}
+// ---- list rendering
+function typeTag(it){return it.k==="s"?'<span class="tag t'+it.type+'">'+esc(SHRINE_TYPE[it.type])+"</span>"+(it.sky?' <span class="tag tS">Sky</span>':""):""}
+function rowHTML(it,extra,num){const d=S.done.has(it.id);
+  return '<div class="item'+(d?" done":"")+(S.sel===it.id?" sel":"")+'" data-id="'+esc(it.id)+'">'+(num!=null?'<span class="n">'+num+"</span>":"")+
+   '<input type="checkbox" aria-label="Found '+esc(it.name)+'"'+(d?" checked":"")+'><span class="nm">'+esc(it.name)+(extra||"")+'</span>'+
+   (S.notes[it.id]?'<span class="nd" title="Has a note"></span>':"")+
+   (it.x!=null?'<span class="co">'+esc(co(it.x,it.y,it.z))+"</span>":"")+"</div>"}
+function wireList(root){root.addEventListener("click",e=>{const row=e.target.closest(".item");if(!row)return;const id=row.dataset.id;
+  if(e.target.matches("input[type=checkbox]")){toggle(id)}else select(id)})}
+function match(it,f){if(f.status==="missing"&&S.done.has(it.id))return false;if(f.status==="found"&&!S.done.has(it.id))return false;
+  if(f.q){const q=f.q.toLowerCase();if(!(it.name+" "+(it.area||"")+" "+(it.above||"")+" "+(it.where||"")+" "+(it.glyph||"")).toLowerCase().includes(q))return false}
+  if(f.type&&it.k==="s"&&it.type!==f.type)return false;
+  if(f.layer==="sky"&&it.k==="s"&&!it.sky)return false;if(f.layer==="surface"&&it.k==="s"&&it.sky)return false;return true}
+function filterBar(kind){let h='<div class="filters"><input type="search" id="fq" placeholder="Search name or region" value="'+esc(S.f.q)+'" aria-label="Search">';
+  h+='<select class="btn" id="fst" aria-label="Status"><option value="">All</option><option value="missing"'+(S.f.status==="missing"?" selected":"")+'>Missing</option><option value="found"'+(S.f.status==="found"?" selected":"")+'>Found</option></select>';
+  if(kind==="s"){h+='<select class="btn" id="fly" aria-label="Layer"><option value="">Surface + sky</option><option value="surface"'+(S.f.layer==="surface"?" selected":"")+'>Surface only</option><option value="sky"'+(S.f.layer==="sky"?" selected":"")+'>Sky only</option></select>';
+    h+='<span style="display:contents">'+Object.keys(SHRINE_TYPE).map(k=>'<button class="chip t'+k+'" data-ty="'+k+'" aria-pressed="'+(S.f.type===k)+'">'+esc(SHRINE_TYPE[k])+"</button>").join("")+"</span>"}
+  return h+"</div>"}
+function bindFilters(){const q=$("#fq");if(q)q.addEventListener("input",()=>{S.f.q=q.value;renderList(true)});
+  const a=$("#fst");if(a)a.addEventListener("change",()=>{S.f.status=a.value;renderList()});
+  const b=$("#fly");if(b)b.addEventListener("change",()=>{S.f.layer=b.value;renderList()});
+  document.querySelectorAll(".chip[data-ty]").forEach(c=>c.addEventListener("click",()=>{S.f.type=S.f.type===c.dataset.ty?"":c.dataset.ty;renderMain()}))}
+function groupBy(list,fn){const m=new Map();for(const it of list){const k=fn(it);if(!m.has(k))m.set(k,[]);m.get(k).push(it)}return[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
+function listBody(kind){const src=ITEMS.filter(i=>i.k===kind&&match(i,S.f));
+  if(!src.length)return'<div class="empty">Nothing matches these filters.</div>';
+  if(kind==="m"){return src.map(i=>rowHTML(i,' <span class="tag '+(i.kind==="tear"?"tL":"tS")+'">'+(i.kind==="tear"?"Tear #"+i.tear:"Story")+"</span>")).join("")}
+  return groupBy(src,i=>i.area).map(([a,xs])=>{const dn=xs.filter(i=>S.done.has(i.id)).length;
+    return'<section class="area"><h3><span>'+esc(a)+'</span><span>'+dn+" / "+xs.length+"</span></h3>"+xs.map(i=>rowHTML(i,kind==="s"?" "+typeTag(i):(kind==="l"?' <span class="tag tS">under '+esc(i.above)+"</span>":""))).join("")+"</section>"}).join("")}
+let curKind=null;
+function renderList(keepFocus){const box=$("#listbox");if(box){box.innerHTML=listBody(curKind);}}
+function renderMain(soft){const m=$("#main");const t=S.tab;
+  if(soft&&t==="map"&&mapView){mapView.draw();return}
+  if(mapView&&t!=="map"&&t!=="route"){mapView=null}
+  if(t==="shrines"||t==="lightroots"||t==="towers"||t==="memories"){
+    const kind={shrines:"s",lightroots:"l",towers:"t",memories:"m"}[t];curKind=kind;
+    if(soft&&$("#listbox")&&$("#listbox").dataset.k===kind){renderList();return}
+    m.innerHTML=(kind==="t"?"":filterBar(kind))+'<div id="listbox" data-k="'+kind+'"></div>'+
+      (kind==="m"?'<p class="msg" style="margin-top:10px">Twelve of the eighteen memories are Dragon\'s Tears hidden under geoglyphs. The last tear appears only after you have found the other eleven. The other six come with the story.</p>':"")+
+      (kind==="l"?'<p class="msg" style="margin-top:10px">Each Lightroot lies under the surface shrine whose name is its reverse, so the map position is the same.</p>':"");
+    bindFilters();renderList();wireList($("#listbox"));return}
+  if(t==="map")return renderMapTab();
+  if(t==="route")return renderRouteTab()}
+// ---- notes aside
+function renderNote(){const a=$("#note"),it=S.sel&&BY[S.sel];
+  if(!it){a.innerHTML='<h3>Notes</h3><p class="meta">Tap any entry to read or write a note for it. Notes stay on this device (and sync if you are signed in).</p>';return}
+  const d=S.done.has(it.id);let meta="";
+  if(it.k==="s")meta=esc(SHRINE_TYPE[it.type])+" · "+esc(it.area)+(it.sky?" (sky)":"")+" · "+esc(co(it.x,it.y,it.z));
+  else if(it.k==="l")meta="Under "+esc(it.above)+" · "+esc(it.area)+" · "+esc(co(it.x,it.y,it.z));
+  else if(it.k==="t")meta=esc(it.area)+" · "+esc(co(it.x,it.y,it.z));
+  else meta="Memory #"+it.n+" · "+(it.kind==="tear"?"Dragon's Tear #"+it.tear+" (geoglyph: "+esc(it.glyph)+")<br>"+esc(it.where)+"<br>"+esc(co(it.x,it.y,it.z)):"Story progression");
+  a.innerHTML='<h3>'+esc(it.name)+'</h3><div class="meta">'+meta+'</div><div class="acts"><button class="btn sm pri" id="ntog">'+(d?"Mark as not found":"Mark as found")+'</button>'+
+    (it.x!=null?'<button class="btn sm" id="nmap">Show on map</button>':"")+'</div><textarea id="ntext" maxlength="600" placeholder="Your note" aria-label="Note">'+esc(S.notes[it.id]||"")+"</textarea>";
+  $("#ntog").onclick=()=>toggle(it.id);
+  const nm=$("#nmap");if(nm)nm.onclick=()=>{S.tab="map";persist();renderTabs();renderMain();if(mapView)mapView.focus(it)};
+  let tm;$("#ntext").addEventListener("input",e=>{const v=e.target.value;clearTimeout(tm);tm=setTimeout(()=>{if(v.trim())S.notes[it.id]=v;else delete S.notes[it.id];persist(true);
+    const row=document.querySelector('.item[data-id="'+CSS.escape(it.id)+'"]');if(row){const has=row.querySelector(".nd");if(S.notes[it.id]&&!has){const s=document.createElement("span");s.className="nd";s.title="Has a note";row.insertBefore(s,row.querySelector(".co")||null)}else if(!S.notes[it.id]&&has)has.remove()}},350)})}
+// ---- map
+const MAPW=1000,MAPH=800;
+const px=x=>(x+5000)/10,py=y=>(4000-y)/10;
+const COLOR={B:"var(--tB)",P:"var(--tP)",C:"var(--tC)",Z:"var(--tZ)",G:"var(--tG)"};
+function shapePath(t,r){switch(t){case"B":return null;case"P":return"M0,"+-r+"L"+r+",0L0,"+r+"L"+-r+",0Z";case"C":return"M"+-r*.85+","+-r*.85+"H"+r*.85+"V"+r*.85+"H"+-r*.85+"Z";
+  case"Z":return"M0,"+-r+"L"+r*.95+","+r*.8+"H"+-r*.95+"Z";case"G":{let p="";for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;p+=(i?"L":"M")+(r*Math.cos(a)).toFixed(2)+","+(r*Math.sin(a)).toFixed(2)}return p+"Z"}}return null}
+let mapView=null;
+function MapView(host,opts){
+  const view={x:0,y:0,w:MAPW,h:MAPH};let svg,gridG,markG,routeG,drag=null,moved=false;const ptrs=new Map();let pinch=null;
+  host.innerHTML='<div class="mapbox"><svg viewBox="0 0 '+MAPW+" "+MAPH+'" role="img" aria-label="Map of Hyrule"></svg><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset view">⌂</button></div></div><div class="mapinfo" id="mapinfo">Hover or tap a marker. Drag to pan, scroll or pinch to zoom.</div>';
+  svg=host.querySelector("svg");
+  const NS="http://www.w3.org/2000/svg";
+  function setVB(){svg.setAttribute("viewBox",view.x+" "+view.y+" "+view.w+" "+view.h)}
+  function clamp(){view.w=Math.min(MAPW,Math.max(70,view.w));view.h=view.w*MAPH/MAPW;view.x=Math.min(MAPW-view.w,Math.max(0,view.x));view.y=Math.min(MAPH-view.h,Math.max(0,view.y))}
+  function zoomAt(f,cx,cy){const nw=Math.min(MAPW,Math.max(70,view.w*f));const k=nw/view.w;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.w=nw;clamp();setVB();scheduleDraw()}
+  function toVB(ev){const r=svg.getBoundingClientRect();return[view.x+(ev.clientX-r.left)/r.width*view.w,view.y+(ev.clientY-r.top)/r.height*view.h]}
+  let raf=0;function scheduleDraw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
+  function visible(it){
+    if(it.x==null)return false;
+    if(opts.only){return opts.only(it)}
+    const m=S.map;
+    if(it.k==="s"){if(it.sky?!m.sky:!m.surface)return false}
+    else if(it.k==="l"){if(!m.depths)return false}
+    else if(it.k==="t"){if(!m.towers)return false}
+    else if(it.k==="m"){if(!m.tears||it.kind!=="tear")return false}
+    if(m.missing&&S.done.has(it.id)&&S.sel!==it.id)return false;return true}
+  function el(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+  function draw(){
+    svg.textContent="";const s=view.w/MAPW;
+    svg.appendChild(el("rect",{x:0,y:0,width:MAPW,height:MAPH,fill:"var(--mapbg)"}));
+    const g=el("g",{stroke:"var(--grid)","stroke-width":1}),tg=el("g",{stroke:"none"});
+    for(let x=-5000;x<=5000;x+=1000){const l=el("line",{x1:px(x),y1:0,x2:px(x),y2:MAPH,"vector-effect":"non-scaling-stroke"});g.appendChild(l);
+      if(x>-5000&&x<5000){const t=el("text",{x:px(x)+2*s,y:MAPH-4*s,fill:"var(--mut)","font-size":9*s});t.textContent=x;tg.appendChild(t)}}
+    for(let y=-4000;y<=4000;y+=1000){const l=el("line",{x1:0,y1:py(y),x2:MAPW,y2:py(y),"vector-effect":"non-scaling-stroke"});g.appendChild(l);
+      if(y>-4000&&y<4000){const t=el("text",{x:3*s,y:py(y)-2*s,fill:"var(--mut)","font-size":9*s});t.textContent=y;tg.appendChild(t)}}
+    svg.appendChild(g);svg.appendChild(tg);
+    if(opts.route&&opts.route.length){const pts=opts.route.map(p=>px(p[0])+","+py(p[1])).join(" ");
+      svg.appendChild(el("polyline",{points:pts,fill:"none",stroke:"var(--route)","stroke-width":2.2,"stroke-dasharray":"5 3","vector-effect":"non-scaling-stroke","stroke-linejoin":"round",opacity:.9}))}
+    const r=6.4*s;
+    // draw order: depths, surface, sky, towers, tears so smaller layers stay on top
+    const order={l:0,s:1,t:2,m:3};
+    const list=ITEMS.filter(visible).sort((a,b)=>order[a.k]-order[b.k]||(a.sky?1:0)-(b.sky?1:0));
+    for(const it of list){const d=S.done.has(it.id),X=px(it.x),Y=py(it.y);
+      const gg=el("g",{transform:"translate("+X+","+Y+")","data-id":it.id,style:"cursor:pointer"});
+      const hit=el("circle",{r:r*1.9,fill:"transparent"});gg.appendChild(hit);
+      let col,shape;
+      if(it.k==="s"){col=COLOR[it.type];const p=shapePath(it.type,r*1.15);shape=p?el("path",{d:p}):el("circle",{r:r});
+        if(it.sky)shape.setAttribute("stroke-dasharray","3 2")}
+      else if(it.k==="l"){col="var(--lr)";shape=el("path",{d:"M"+-r+",0H"+r+"M0,"+-r+"V"+r})}
+      else if(it.k==="t"){col="var(--tw)";shape=el("circle",{r:r*1.35})}
+      else{col="var(--tear)";shape=el("path",{d:"M0,"+-r*1.3+"C"+r*1.1+","+-r*.2+" "+r*1+","+r*1+" 0,"+r*1+"C"+-r*1+","+r*1+" "+-r*1.1+","+-r*.2+" 0,"+-r*1.3+"Z"})}
+      if(it.k==="l"){shape.setAttribute("stroke",d?"var(--done)":col);shape.setAttribute("stroke-width",2.4);shape.setAttribute("vector-effect","non-scaling-stroke");shape.setAttribute("fill","none")}
+      else if(it.k==="t"){shape.setAttribute("fill",d?"var(--done)":"none");shape.setAttribute("stroke",d?"var(--done)":col);shape.setAttribute("stroke-width",2.2);shape.setAttribute("vector-effect","non-scaling-stroke")}
+      else{shape.setAttribute("fill",d?"var(--done)":col);shape.setAttribute("fill-opacity",d?.55:.95);shape.setAttribute("stroke",d?"var(--done)":"var(--bg)");shape.setAttribute("stroke-width",1.2);shape.setAttribute("vector-effect","non-scaling-stroke");
+        if(it.k==="s"&&it.sky){shape.setAttribute("stroke",col);shape.setAttribute("stroke-width",1.8);shape.setAttribute("fill-opacity",d?.25:.55)}}
+      gg.appendChild(shape);
+      if(S.sel===it.id){gg.appendChild(el("circle",{r:r*2.2,fill:"none",stroke:"var(--sel)","stroke-width":2.5,"vector-effect":"non-scaling-stroke"}))}
+      svg.appendChild(gg)}
+    if(opts.route&&opts.route.length){const n=Math.min(opts.route.length,opts.routeLabels||12);
+      for(let i=0;i<n;i++){const p=opts.route[i];const gg=el("g",{transform:"translate("+px(p[0])+","+py(p[1])+")","pointer-events":"none"});
+        gg.appendChild(el("circle",{cx:0,cy:-r*2.4,r:r*1.35,fill:"var(--route)"}));const t=el("text",{x:0,y:-r*2.4+r*.5,"text-anchor":"middle",fill:"#fff","font-size":r*1.5,"font-weight":700});t.textContent=i+1;gg.appendChild(t);svg.appendChild(gg)}}}
+  function info(it){const el=host.querySelector("#mapinfo");if(!el)return;
+    el.textContent=it?it.name+(it.k==="s"?" · "+SHRINE_TYPE[it.type]+(it.sky?" (sky)":""):"")+" · "+co(it.x,it.y,it.z)+(S.done.has(it.id)?" · found":" · not found"):"Hover or tap a marker. Drag to pan, scroll or pinch to zoom."}
+  svg.addEventListener("pointermove",e=>{
+    if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+    if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch.d>0){const r=svg.getBoundingClientRect();
+      const cx=view.x+((a[0]+b[0])/2-r.left)/r.width*view.w,cy=view.y+((a[1]+b[1])/2-r.top)/r.height*view.h;zoomAt(pinch.d/d,cx,cy)}pinch.d=d;moved=true;return}
+    if(drag&&ptrs.size===1){const r=svg.getBoundingClientRect();const dx=e.clientX-drag.cx,dy=e.clientY-drag.cy;
+      if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(moved){view.x=drag.vx-dx/r.width*view.w;view.y=drag.vy-dy/r.height*view.h;clamp();setVB();scheduleDraw()}return}
+    const g=e.target.closest&&e.target.closest("g[data-id]");
+    if(g){info(BY[g.dataset.id])}else{const p=toVB(e);const gx=Math.round(p[0]*10-5000),gy=Math.round(4000-p[1]*10);
+      const el=host.querySelector("#mapinfo");if(el)el.textContent="Map position about "+gx+", "+gy}});
+  svg.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);try{svg.setPointerCapture(e.pointerId)}catch(_){}
+    moved=false;if(ptrs.size===1)drag={cx:e.clientX,cy:e.clientY,vx:view.x,vy:view.y,t:e.target};
+    if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};drag=null}});
+  function up(e){const was=ptrs.size;ptrs.delete(e.pointerId);
+    if(was===1&&drag&&!moved){const t=drag.t;const g=t&&t.closest&&t.closest("g[data-id]");if(g){const id=g.dataset.id;select(id);info(BY[id])}}
+    if(ptrs.size<2)pinch=null;if(ptrs.size===0)drag=null;if(ptrs.size===1){const [p]=[...ptrs.values()];drag={cx:p[0],cy:p[1],vx:view.x,vy:view.y,t:null};moved=true}}
+  svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+  svg.addEventListener("wheel",e=>{e.preventDefault();const p=toVB(e);zoomAt(e.deltaY<0?.8:1.25,p[0],p[1])},{passive:false});
+  host.querySelector(".zb").addEventListener("click",e=>{const b=e.target.closest("button[data-z]");if(!b)return;const c=[view.x+view.w/2,view.y+view.h/2];
+    if(b.dataset.z==="in")zoomAt(.6,c[0],c[1]);else if(b.dataset.z==="out")zoomAt(1.6,c[0],c[1]);else{view.x=0;view.y=0;view.w=MAPW;view.h=MAPH;setVB();draw()}});
+  const api={draw,focus(it){if(it.x==null)return;view.w=200;view.h=160;view.x=px(it.x)-100;view.y=py(it.y)-80;clamp();setVB();select(it.id);draw()},opts};
+  setVB();draw();return api}
+function renderMapTab(){const m=$("#main");const M=S.map;
+  const cb=(k,l,c)=>'<label class="chip" style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" data-ml="'+k+'"'+(M[k]?" checked":"")+' style="accent-color:var(--accent)"><span'+(c?' style="color:'+c+'"':"")+">"+l+"</span></label>";
+  m.innerHTML='<div class="mapwrap"><div class="maptools">'+cb("surface","Surface shrines")+cb("sky","Sky shrines")+cb("depths","Lightroots (Depths)","var(--lr)")+cb("towers","Towers")+cb("tears","Dragon's Tears","var(--tear)")+cb("missing","Missing only")+
+    '</div><div id="maphost"></div><div class="legend"><span><b class="tB">●</b> Rauru\'s Blessing</span><span><b class="tP">◆</b> Puzzle</span><span><b class="tC">■</b> Combat</span><span><b class="tZ">▲</b> Zonai tutorial</span><span><b class="tG">⬢</b> Proving Grounds</span><span>Dashed outline = sky island</span><span>Faded = found</span></div></div>';
+  mapView=MapView($("#maphost"),{});
+  m.querySelectorAll("input[data-ml]").forEach(i=>i.addEventListener("change",()=>{S.map[i.dataset.ml]=i.checked;mapView.draw()}))}
+// ---- route
+function routeSets(){return[["surface","Surface shrines"],["sky","Sky shrines"],["depths","Lightroots"],["towers","Skyview Towers"],["tears","Dragon's Tears"],["all","Everything on the map"]]}
+function routeItems(){const R=S.route;return ITEMS.filter(it=>{if(it.x==null||S.done.has(it.id))return false;
+  switch(R.set){case"surface":if(!(it.k==="s"&&!it.sky))return false;if(R.type&&it.type!==R.type)return false;return true;
+   case"sky":if(!(it.k==="s"&&it.sky))return false;if(R.type&&it.type!==R.type)return false;return true;
+   case"depths":return it.k==="l";case"towers":return it.k==="t";case"tears":return it.k==="m";default:return true}})}
+function startPoint(){const R=S.route;if(R.start==="last"){const it=S.last&&BY[S.last];if(it&&it.x!=null)return{p:[it.x,it.y],label:it.name+" (last ticked)"}}
+  const it=BY[R.start]&&BY[R.start].x!=null?BY[R.start]:BY["t:Lookout Landing"];return{p:[it.x,it.y],label:it.name}}
+function renderRouteTab(){const m=$("#main"),R=S.route;
+  const sp=startPoint(),items=routeItems().map(it=>({id:it.id,p:[it.x,it.y]}));
+  const plan=planRoute(items,sp.p);
+  let h='<div class="filters"><select class="btn" id="rset" aria-label="What to route">'+routeSets().map(s=>'<option value="'+s[0]+'"'+(R.set===s[0]?" selected":"")+">"+s[1]+"</option>").join("")+"</select>";
+  h+='<select class="btn" id="rty" aria-label="Shrine type"><option value="">Any shrine type</option>'+Object.keys(SHRINE_TYPE).map(k=>'<option value="'+k+'"'+(R.type===k?" selected":"")+">"+esc(SHRINE_TYPE[k])+"</option>").join("")+"</select>";
+  h+='<select class="btn" id="rst" aria-label="Start from"><option value="last"'+(R.start==="last"?" selected":"")+">Start: last ticked</option>"+D.T.map(t=>'<option value="t:'+esc(t[0])+'"'+(R.start==="t:"+t[0]?" selected":"")+">Start: "+esc(t[0])+" Tower</option>").join("")+"</select></div>";
+  h+='<div class="rt"><div class="sum">'+(plan.order.length?"<b>"+plan.order.length+"</b> stops left · about <b>"+Math.round(plan.len).toLocaleString()+"</b> map units (straight lines, no terrain) starting from <b>"+esc(sp.label)+"</b>.":"Nothing left in this selection. Nice.")+"</div>";
+  h+='<div class="mapwrap"><div id="maphost"></div></div><div class="rl" id="rlist"></div></div>';
+  m.innerHTML=h;
+  const bar=(id,fn)=>$(id).addEventListener("change",fn);
+  bar("#rset",e=>{R.set=e.target.value;persist();renderRouteTab()});bar("#rty",e=>{R.type=e.target.value;persist();renderRouteTab()});bar("#rst",e=>{R.start=e.target.value;persist();renderRouteTab()});
+  const set=new Set(plan.order.map(o=>o.id));
+  mapView=MapView($("#maphost"),{only:it=>set.has(it.id),route:[sp.p].concat(plan.order.map(o=>o.p)),routeLabels:10});
+  const rl=$("#rlist");let prev=sp.p;let acc=0;
+  rl.innerHTML=plan.order.slice(0,80).map((o,i)=>{const it=BY[o.id];const d=dist(prev,o.p);acc+=d;prev=o.p;
+    const r=rowHTML(it,it.k==="s"?" "+typeTag(it):"",i+1).replace('<span class="co">','<span class="co">+'+Math.round(d)+" · ");return i===0?r.replace('class="item','class="item next'):r}).join("")+(plan.order.length>80?'<div class="empty">'+(plan.order.length-80)+" more stops after these.</div>":"");
+  wireList(rl)}
+// ---- code box
+function updateCode(){const c=$("#codeout");if(c)c.value=encode(S.done)}
+function say(id,t,bad){const e=$(id);e.textContent=t;e.className="msg"+(bad?" bad":"")}
+$("#bcode").addEventListener("click",()=>{const b=$("#codebox");b.hidden=!b.hidden;updateCode()});
+$("#ccopy").addEventListener("click",async()=>{updateCode();const t=$("#codeout").value;
+  try{await navigator.clipboard.writeText(t);say("#cmsg","Copied.")}catch(e){$("#codeout").select();say("#cmsg","Select and copy the code above.")}});
+$("#cload").addEventListener("click",()=>{const r=decode($("#codein").value);
+  if(!r.ok){say("#cmsg",r.err,true);return}S.done=r.set;persist(true);renderStats();renderMain();renderNote();updateCode();$("#codein").value="";say("#cmsg","Loaded "+r.set.size+" found items.")});
+let rt;$("#creset").addEventListener("click",()=>{const b=$("#creset");if(b.dataset.arm){clearTimeout(rt);delete b.dataset.arm;b.textContent="Reset all progress";S.done=new Set();S.last=null;persist(true);renderStats();renderMain();renderNote();updateCode();say("#rmsg","Progress cleared. Notes were kept.")}
+  else{b.dataset.arm="1";b.textContent="Tap again to confirm";say("#rmsg","This clears every found item.");rt=setTimeout(()=>{delete b.dataset.arm;b.textContent="Reset all progress";say("#rmsg","")},4000)}});
+$("#theme").addEventListener("change",e=>{S.theme=e.target.value;persist();applyTheme()});
+$("#accent").addEventListener("change",e=>{S.accent=e.target.value;persist();applyTheme()});
+// ---- cross-device sync (optional)
+let dbDoc=null,syncT=null,applying=false;
+function queueSync(){if(!dbDoc||applying)return;clearTimeout(syncT);syncT=setTimeout(async()=>{try{await dbDoc.set({code:encode(S.done),notes:JSON.stringify(S.notes),ts:S.ts});say("#sync","Synced")}catch(e){say("#sync","Sync paused")}},1200)}
+async function initSync(){try{if(!window.claude||!window.claude.use)return;
+  const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;dbDoc=db.doc("data/users/"+id+"/totk/state");
+  let first=true;const timer=setTimeout(()=>{if(first)say("#sync","Local only")},10000);
+  dbDoc.onSnapshot(snap=>{first=false;clearTimeout(timer);const d=snap.exists&&snap.data();
+    if(d&&typeof d.ts==="number"&&d.ts>S.ts&&typeof d.code==="string"){const r=decode(d.code);if(r.ok){applying=true;S.done=r.set;
+      try{const n=JSON.parse(d.notes||"{}");const nn={};for(const k in n)if(BY[k]&&typeof n[k]==="string")nn[k]=n[k].slice(0,600);S.notes=nn}catch(e){}
+      S.ts=d.ts;persist(false);applying=false;renderStats();renderMain();renderNote();updateCode()}}
+    else if(!d||d.ts<S.ts){if(S.ts>0)queueSync()}
+    say("#sync","Synced across your devices")},()=>say("#sync","Local only"))}catch(e){}}
+// ---- boot
+load();$("#theme").value=S.theme;$("#accent").value=S.accent;applyTheme();
+renderStats();renderTabs();renderMain();renderNote();updateCode();initSync();
+})();
+</script>
+
+</body></html>

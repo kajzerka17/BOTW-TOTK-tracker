@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BOTW Shrine Checklist</title>
+<style>
+  :root {
+    --bg: #0f1512;
+    --panel: #16201b;
+    --panel-alt: #1c2822;
+    --accent: #6fd8a3;
+    --accent-dim: #3a5d4c;
+    --text: #e8f0ea;
+    --text-dim: #9db3a8;
+    --border: #2a3a32;
+    --gold: #e8c468;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f3f6f4;
+      --panel: #ffffff;
+      --panel-alt: #eef2ef;
+      --accent: #1f8a57;
+      --accent-dim: #bfe3d0;
+      --text: #16241c;
+      --text-dim: #57685f;
+      --border: #d8e2dc;
+      --gold: #a9791f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1512; --panel: #16201b; --panel-alt: #1c2822;
+    --accent: #6fd8a3; --accent-dim: #3a5d4c; --text: #e8f0ea;
+    --text-dim: #9db3a8; --border: #2a3a32; --gold: #e8c468;
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f6f4; --panel: #ffffff; --panel-alt: #eef2ef;
+    --accent: #1f8a57; --accent-dim: #bfe3d0; --text: #16241c;
+    --text-dim: #57685f; --border: #d8e2dc; --gold: #a9791f;
+  }
+  :root[data-theme="amber"] {
+    --bg: #1a1208; --panel: #241a0d; --panel-alt: #2e2210;
+    --accent: #f0a83c; --accent-dim: #6b4d1e; --text: #f5e6c8;
+    --text-dim: #b89b6e; --border: #3d2d14; --gold: #ff8c42;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100%;
+    padding: 18px 14px 40px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { margin-bottom: 16px; }
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .sub { color: var(--text-dim); font-size: 0.9rem; margin: 0 0 14px; }
+
+  .progress-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 8px; flex-wrap: wrap; gap: 6px;
+  }
+  .progress-top .count { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+  .progress-top .pct { color: var(--text-dim); font-size: 0.85rem; }
+  .bar-track {
+    width: 100%; height: 10px; border-radius: 6px;
+    background: var(--panel-alt); overflow: hidden; border: 1px solid var(--border);
+  }
+  .bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+    width: 0%; transition: width 0.3s ease;
+  }
+
+  .sync-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 16px;
+  }
+  .sync-row { display: flex; gap: 8px; }
+  .sync-row input {
+    flex: 1; min-width: 0; background: var(--panel-alt); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 0.8rem;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .sync-sub { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .sync-msg { font-size: 0.78rem; color: var(--accent); min-height: 1em; }
+  .link-btn {
+    background: none; border: none; color: var(--text-dim); font-size: 0.78rem;
+    text-decoration: underline; padding: 2px; cursor: pointer;
+  }
+  .link-btn:hover { color: var(--accent); }
+  .import-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+  .import-row input {
+    flex: 1; min-width: 140px; background: var(--panel-alt); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 0.8rem;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .controls {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .controls input[type="text"] {
+    flex: 1; min-width: 140px;
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 9px 12px; font-size: 0.9rem;
+  }
+  .controls select {
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 9px 10px; font-size: 0.9rem;
+  }
+  button {
+    background: var(--panel-alt); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.danger:hover { border-color: #d8735e; color: #d8735e; }
+
+  .region {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .region-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; cursor: pointer; user-select: none;
+  }
+  .region-head:hover { background: var(--panel-alt); }
+  .region-title { font-weight: 700; font-size: 1rem; }
+  .region-title .dlc-tag {
+    font-size: 0.65rem; color: var(--gold); border: 1px solid var(--gold);
+    border-radius: 6px; padding: 1px 5px; margin-left: 6px; vertical-align: middle;
+  }
+  .region-meta { display: flex; align-items: center; gap: 10px; }
+  .region-count { color: var(--text-dim); font-size: 0.85rem; white-space: nowrap; }
+  .chev { transition: transform 0.2s ease; color: var(--text-dim); }
+  .region.open .chev { transform: rotate(90deg); }
+  .region-mini-bar {
+    height: 4px; background: var(--panel-alt);
+  }
+  .region-mini-fill { height: 100%; background: var(--accent); width: 0%; }
+
+  .shrine-list { display: none; padding: 4px 8px 10px; }
+  .region.open .shrine-list { display: block; }
+
+  .shrine-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 8px; border-radius: 10px; flex-wrap: wrap;
+  }
+  .shrine-row:hover { background: var(--panel-alt); }
+  .shrine-row.hidden-filter { display: none; }
+  .shrine-row input[type="checkbox"] {
+    margin-top: 2px; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0;
+  }
+  .shrine-name-wrap { flex: 1 1 160px; min-width: 120px; }
+  .shrine-name { font-size: 0.95rem; line-height: 1.3; }
+  .shrine-row.done .shrine-name { color: var(--text-dim); text-decoration: line-through; }
+  .shrine-trial { font-size: 0.78rem; color: var(--text-dim); margin-top: 1px; }
+  .note-box { flex: 0 0 170px; }
+  .note-box textarea {
+    width: 100%; min-height: 34px; height: 34px; resize: vertical; font-size: 0.78rem;
+    background: var(--panel-alt); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 5px 7px; font-family: inherit; box-sizing: border-box;
+  }
+  .note-box textarea:focus { min-height: 50px; }
+  .shrine-dlc { font-size: 0.68rem; color: var(--gold); border: 1px solid var(--gold); border-radius: 6px; padding: 0 4px; margin-left: 6px; }
+  .strength-tag {
+    font-size: 0.68rem; font-weight: 700; border-radius: 6px; padding: 0 5px;
+    margin-left: 6px; display: inline-block; color: #fff;
+  }
+  .strength-minor  { background: #5b8a63; }
+  .strength-modest { background: #c98a3f; }
+  .strength-major  { background: #b8453a; }
+  .outdoor-ball-tag {
+    font-size: 0.68rem; font-weight: 700; border-radius: 6px; padding: 0 5px;
+    margin-left: 6px; display: inline-block; color: #fff; background: #3d7ea6;
+  }
+
+  .route-region { margin-bottom: 14px; }
+  .route-region-title {
+    font-weight: 700; font-size: 0.95rem; color: var(--gold);
+    margin: 0 0 6px 2px; display: flex; align-items: center; gap: 6px;
+  }
+  .route-region-title .region-count { color: var(--text-dim); font-weight: 400; font-size: 0.8rem; }
+  .route-row {
+    display: flex; align-items: center; gap: 10px; padding: 8px; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 6px;
+  }
+  .route-num {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--panel-alt); color: var(--accent); font-size: 0.75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .route-row input[type="checkbox"] { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--accent); flex-shrink: 0; }
+  .maze-tag { background: #5a6fb0; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    flex: 1; padding: 10px; border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+    background: var(--panel); border: 1px solid var(--border); color: var(--text-dim);
+  }
+  .tab.active { background: var(--panel-alt); color: var(--accent); border-color: var(--accent-dim); }
+
+  .map-wrap { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+  #hyruleMap { width: 100%; height: auto; display: block; }
+  .map-region { cursor: pointer; stroke: var(--bg); stroke-width: 0.6; transition: opacity 0.15s ease; }
+  .map-region:hover { opacity: 0.85; }
+  .region-box { fill: var(--panel-alt); stroke: var(--border); stroke-width: 0.4; rx: 2; }
+  .shrine-dot {
+    cursor: pointer; stroke: rgba(0,0,0,0.4); stroke-width: 0.25;
+    transition: r 0.1s ease;
+  }
+  .shrine-dot:hover { stroke: var(--text); stroke-width: 0.5; }
+  .map-label {
+    font-size: 3.1px; fill: rgba(0,0,0,0.75); text-anchor: middle; pointer-events: none;
+    font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,0.55); stroke-width: 0.5px;
+  }
+  .map-sublabel {
+    font-size: 2.3px; fill: rgba(0,0,0,0.65); text-anchor: middle; pointer-events: none;
+    paint-order: stroke; stroke: rgba(255,255,255,0.5); stroke-width: 0.4px;
+  }
+  .map-tooltip {
+    position: absolute; pointer-events: none; background: var(--panel-alt);
+    border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
+    font-size: 0.8rem; color: var(--text); white-space: nowrap; transform: translate(-50%, -115%);
+    z-index: 5;
+  }
+  .map-tooltip b { color: var(--accent); }
+  .map-legend { display: flex; gap: 16px; justify-content: center; margin-top: 10px; font-size: 0.78rem; color: var(--text-dim); }
+  .map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+  footer { text-align: center; color: var(--text-dim); font-size: 0.75rem; margin-top: 20px; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .header-text { flex: 1; }
+  .theme-btn {
+    flex-shrink: 0; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="header-text">
+      <h1>🗡️ Hyrule Shrine Checklist</h1>
+      <p class="sub">The Legend of Zelda: Breath of the Wild — 120 shrines + 16 DLC shrines. Tap a region to expand, check off shrines as you clear them. Saved automatically on this device.</p>
+    </div>
+    <button class="theme-btn" id="themeBtn">🎨 Theme</button>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="shrines">🗿 Shrines</button>
+    <button class="tab" data-tab="memories">🎞️ Memories</button>
+    <button class="tab" data-tab="map">🗺️ Map</button>
+    <button class="tab" data-tab="route">🧭 Route</button>
+    <button class="tab" data-tab="towers">🗼 Towers</button>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-top">
+      <span class="count" id="countText">0 / 136</span>
+      <span class="pct" id="pctText">0%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+
+  <div class="sync-card">
+    <div class="sync-row">
+      <input type="text" id="syncCode" readonly spellcheck="false">
+      <button id="copyCodeBtn">Copy code</button>
+    </div>
+    <div class="sync-sub">
+      <span id="copyMsg" class="sync-msg"></span>
+      <button id="importToggleBtn" class="link-btn">Have a code? Load it instead</button>
+    </div>
+    <div class="import-row" id="importRow" style="display:none;">
+      <input type="text" id="importInput" placeholder="Paste a save code here" spellcheck="false">
+      <button id="applyImportBtn">Apply</button>
+      <span id="importMsg" class="sync-msg"></span>
+    </div>
+  </div>
+
+  <div class="controls" id="shrineControls">
+    <input type="text" id="searchBox" placeholder="Search shrine or trial name...">
+    <select id="filterSelect">
+      <option value="all">Show all</option>
+      <option value="undone">Not done</option>
+      <option value="done">Completed</option>
+      <option value="dlc">DLC only</option>
+    </select>
+    <button id="expandAllBtn">Expand all</button>
+    <button id="collapseAllBtn">Collapse all</button>
+    <button id="jumpNextBtn">📍 Nearest unchecked</button>
+    <button class="danger" id="resetBtn">Reset progress</button>
+  </div>
+
+  <div id="regionsContainer"></div>
+
+  <div id="memoriesPanel" style="display:none;">
+    <div class="region open" style="margin-bottom: 14px;">
+      <div class="region-head" style="cursor:default;">
+        <div class="region-title">Captured Memories<span class="dlc-tag" style="border-color:var(--accent);color:var(--accent);">STORY</span></div>
+        <div class="region-meta">
+          <span class="region-count" id="memCount">0/13</span>
+        </div>
+      </div>
+      <div class="region-mini-bar"><div class="region-mini-fill" id="memMiniFill" style="width:0%"></div></div>
+      <div class="shrine-list open" id="memoriesList" style="display:block;"></div>
+    </div>
+    <p class="sub" style="margin-top:4px;">Unlocked after the "Locked Mementos" main quest. Visit each location shown in Zelda's photos to trigger the flashback; the 13th appears at Impa's house once the other 12 are found.</p>
+    <div class="controls">
+      <button class="danger" id="resetMemBtn">Reset memories progress</button>
+    </div>
+  </div>
+
+  <div id="mapPanel" style="display:none;">
+    <p class="sub" style="margin-top:0;">Every shrine plotted within its region (grouped, not exact in-game coordinates — I don't have a real coordinate dataset to trace from). Tap a marker to check it off right here; region blocks are shaded by completion.</p>
+    <div class="map-wrap">
+      <svg id="hyruleMap" viewBox="0 0 100 78" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="map-tooltip" id="mapTooltip" style="display:none;"></div>
+    </div>
+    <div class="map-legend">
+      <span><i style="background:#c85a4a"></i> Not done</span>
+      <span><i style="background:#4a9d6f"></i> Done</span>
+      <span><i style="background:#e8c468;border-radius:50%;"></i> DLC</span>
+      <span><i style="background:#c85a4a;border:2px solid #2a2a2a;border-radius:50%;width:8px;height:8px;"></i> Test of Strength</span>
+      <span><i style="background:#c85a4a;border:2px solid #3d7ea6;border-radius:50%;width:8px;height:8px;"></i> Outdoor ball puzzle</span>
+    </div>
+  </div>
+
+  <div id="routePanel" style="display:none;">
+    <p class="sub" style="margin-top:0;">A suggested visiting order for everything you haven't checked off yet — regions ordered by proximity (nearest-neighbor over their map positions), shrines within each region ordered the same way. It's a route <i>suggestion</i>, not turn-by-turn navigation — I'm working from the same approximate region layout as the Map tab, not real terrain, roads, or elevation.</p>
+    <div id="routeSummary" class="sync-msg" style="margin-bottom:10px;"></div>
+    <div id="routeList"></div>
+  </div>
+
+  <div id="towersPanel" style="display:none;">
+    <div class="region open" style="margin-bottom: 14px;">
+      <div class="region-head" style="cursor:default;">
+        <div class="region-title">Sheikah Towers</div>
+        <div class="region-meta">
+          <span class="region-count" id="towerCount">0/15</span>
+        </div>
+      </div>
+      <div class="region-mini-bar"><div class="region-mini-fill" id="towerMiniFill" style="width:0%"></div></div>
+      <div class="shrine-list open" id="towersList" style="display:block;"></div>
+    </div>
+    <p class="sub" style="margin-top:4px;">Climbing a tower reveals that region of the map and gives you a paraglide-down viewpoint — one per region, 15 total (the Great Plateau's counts too).</p>
+    <div class="controls">
+      <button class="danger" id="resetTowerBtn">Reset towers progress</button>
+    </div>
+  </div>
+
+  <footer>Progress is stored locally in your browser only.</footer>
+</div>
+
+<script>
+const DATA = [
+  { region: "Great Plateau", shrines: [
+    {id:"gp1", name:"Oman Au", trial:"Magnesis Trial"},
+    {id:"gp2", name:"Ja Baij", trial:"Bomb Trial"},
+    {id:"gp3", name:"Owa Daim", trial:"Stasis Trial"},
+    {id:"gp4", name:"Keh Namut", trial:"Cryonis Trial"},
+    {id:"gp5", name:"Etsu Korima", trial:"Path of Light", dlc:true},
+    {id:"gp6", name:"Rohta Chigah", trial:"Stop to Start", dlc:true},
+    {id:"gp7", name:"Ruvo Korbah", trial:"A Major Test of Strength+", dlc:true},
+    {id:"gp8", name:"Yowaka Ita", trial:"Collected Soul", dlc:true},
+  ]},
+  { region: "Akkala", shrines: [
+    {id:"ak1", name:"Ze Kasho", trial:"Ze Kasho Apparatus"},
+    {id:"ak2", name:"Dah Hesho", trial:"A Minor Test of Strength"},
+    {id:"ak3", name:"Ke'nai Shakah", trial:"A Modest Test of Strength"},
+    {id:"ak4", name:"Ritaag Zumo", trial:"Ritaag Zumo's Blessing"},
+    {id:"ak5", name:"Katosa Aug", trial:"Kotasa Aug Apparatus"},
+    {id:"ak6", name:"Tutsuwa Nima", trial:"A Major Test of Strength"},
+    {id:"ak7", name:"Zuna Kai", trial:"Zuna Kai's Blessing"},
+    {id:"ak8", name:"Tu Ka'loh", trial:"Tu Ka'loh's Blessing"},
+  ]},
+  { region: "Central Hyrule", shrines: [
+    {id:"ch1", name:"Kaam Ya'tak", trial:"Trial of Power"},
+    {id:"ch2", name:"Rota Ooh", trial:"Passing of the Gates"},
+    {id:"ch3", name:"Dah Kaso", trial:"A Minor Test of Strength"},
+    {id:"ch4", name:"Wahgo Katta", trial:"Metal Connections"},
+    {id:"ch5", name:"Namika Ozz", trial:"A Modest Test of Strength"},
+    {id:"ch6", name:"Katah Chuki", trial:"A Minor Test of Strength"},
+    {id:"ch7", name:"Noya Neha", trial:"A Minor Test of Strength"},
+    {id:"ch8", name:"Saas Ko'sah", trial:"A Major Test of Strength"},
+  ]},
+  { region: "Dueling Peaks", shrines: [
+    {id:"dp1", name:"Ree Dahee", trial:"Timing is Critical"},
+    {id:"dp2", name:"Shee Venath", trial:"Twin Memories"},
+    {id:"dp3", name:"Shee Vaneer", trial:"Twin Memories"},
+    {id:"dp4", name:"Toto Sah", trial:"Toto Sah Apparatus"},
+    {id:"dp5", name:"Ha Dahamar", trial:"The Water Guides"},
+    {id:"dp6", name:"Lakna Rokee", trial:"Lakna Rokee's Blessing"},
+    {id:"dp7", name:"Ta'loh Naeg", trial:"Ta'loh Naeg's Teaching"},
+    {id:"dp8", name:"Hila Rao", trial:"Drifting"},
+    {id:"dp9", name:"Bosh Kala", trial:"The Wind Guides You"},
+  ]},
+  { region: "Eldin", shrines: [
+    {id:"el1", name:"Gorae Torr", trial:"Gorae Torr's Blessing"},
+    {id:"el2", name:"Shora Hah", trial:"Blue Flame"},
+    {id:"el3", name:"Shae Mo'sah", trial:"Swinging Flames"},
+    {id:"el4", name:"Daqa Koh", trial:"Stalled Flight"},
+    {id:"el5", name:"Kayra Mah", trial:"Greedy Hill"},
+    {id:"el6", name:"Qua Raym", trial:"A Balanced Approach"},
+    {id:"el7", name:"Sah Dahaj", trial:"Power of Fire"},
+    {id:"el8", name:"Mo'a Keet", trial:"Metal Makes a Path"},
+    {id:"el9", name:"Tah Muhl", trial:"Passing the Flame"},
+    {id:"el10", name:"Kamia Omuna", trial:"Moving Targets", dlc:true},
+    {id:"el11", name:"Rinu Honika", trial:"Block the Blaze", dlc:true},
+    {id:"el12", name:"Sharo Lun", trial:"Blind Spots", dlc:true},
+  ]},
+  { region: "Faron", shrines: [
+    {id:"fa1", name:"Shai Utoh", trial:"Halt the Tilt"},
+    {id:"fa2", name:"Shoda Sah", trial:"Impeccable Timing"},
+    {id:"fa3", name:"Qukah Nata", trial:"Qukah Nata's Blessing"},
+    {id:"fa4", name:"Tawa Jinn", trial:"Tawa Jinn's Blessing"},
+    {id:"fa5", name:"Yah Rin", trial:"A Weighty Decision"},
+    {id:"fa6", name:"Kah Yah", trial:"Quick Thinking"},
+    {id:"fa7", name:"Muwo Jeem", trial:"A Modest Test of Strength"},
+    {id:"fa8", name:"Korgu Chideh", trial:"Korgu Chideh's Blessing"},
+  ]},
+  { region: "Gerudo", shrines: [
+    {id:"ge1", name:"Sasa Kai", trial:"A Modest Test of Strength"},
+    {id:"ge2", name:"Sho Dantu", trial:"Two Bombs"},
+    {id:"ge3", name:"Joloo Nah", trial:"Joloo Nah Apparatus"},
+    {id:"ge4", name:"Kuh Takkar", trial:"Melting Ice Hazard"},
+    {id:"ge5", name:"Keeha Yoog", trial:"Keeha Yoog's Blessing"},
+    {id:"ge6", name:"Kema Kosassa", trial:"A Major Test of Strength"},
+  ]},
+  { region: "Hateno", shrines: [
+    {id:"ha1", name:"Kam Urog", trial:"Trial of Passage"},
+    {id:"ha2", name:"Dow Na'eh", trial:"Three Boxes"},
+    {id:"ha3", name:"Mezza Lo", trial:"Ancient Trifecta"},
+    {id:"ha4", name:"Jitan Sa'mi", trial:"Jitan Sa'mi's Blessing"},
+    {id:"ha5", name:"Tahno O'ah", trial:"Tahno O'ah's Blessing"},
+    {id:"ha6", name:"Myahm Agana", trial:"Myahm Agana Apparatus"},
+    {id:"ha7", name:"Chaas Qeta", trial:"A Major Test of Strength"},
+  ]},
+  { region: "Hebra", shrines: [
+    {id:"he1", name:"Dunba Taag", trial:"Build and Release"},
+    {id:"he2", name:"Lanno Kooh", trial:"Lanno Kooh's Blessing"},
+    {id:"he3", name:"Gee Ha'rah", trial:"Tandem"},
+    {id:"he4", name:"Rin Oyaa", trial:"Directing the Wind"},
+    {id:"he5", name:"Qaza Tokki", trial:"Qaza Tokki's Blessing"},
+    {id:"he6", name:"Sha Gehma", trial:"Shift and Lock"},
+    {id:"he7", name:"Rok Uwog", trial:"Power of Reach"},
+    {id:"he8", name:"Goma Asaagh", trial:"A Major Test of Strength"},
+    {id:"he9", name:"Shada Naw", trial:"Red Giveaway"},
+    {id:"he10", name:"To Quomo", trial:"To Quomo's Blessing"},
+    {id:"he11", name:"Hia Miu", trial:"A Major Test of Strength"},
+    {id:"he12", name:"Mozo Shenno", trial:"A Major Test of Strength"},
+    {id:"he13", name:"Maka Rah", trial:"Steady Thy Heart"},
+    {id:"he14", name:"Kiah Toza", trial:"Master the Orb", dlc:true},
+  ]},
+  { region: "Lake", shrines: [
+    {id:"la1", name:"Shoqa Tatone", trial:"A Modest Test of Strength"},
+    {id:"la2", name:"Ka'o Makagh", trial:"Metal Doors Open the Way"},
+    {id:"la3", name:"Pumaag Nitae", trial:"A Minor Test of Strength"},
+    {id:"la4", name:"Shae Katha", trial:"Shae Katha's Blessing"},
+    {id:"la5", name:"Ya Naga", trial:"Shatter the Heavens"},
+    {id:"la6", name:"Ishto Soh", trial:"Bravery's Grasp"},
+  ]},
+  { region: "Lanayru", shrines: [
+    {id:"ln1", name:"Kaya Wan", trial:"Shields from Water"},
+    {id:"ln2", name:"Daka Tuss", trial:"Sunken Scoop"},
+    {id:"ln3", name:"Sheh Rata", trial:"Speed of Light"},
+    {id:"ln4", name:"Soh Kofi", trial:"A Minor Test of Strength"},
+    {id:"ln5", name:"Ne'ez Yohma", trial:"Pushing Power"},
+    {id:"ln6", name:"Dagah Keek", trial:"Dagah Keek's Blessing"},
+    {id:"ln7", name:"Rucco Maag", trial:"Five Flames"},
+    {id:"ln8", name:"Shai Yota", trial:"Shai Yota's Blessing"},
+    {id:"ln9", name:"Kah Mael", trial:"Drop and Rise"},
+    {id:"ln10", name:"Kee Dafunia", trial:"The Melting Point", dlc:true},
+    {id:"ln11", name:"Mah Eliya", trial:"Secret Stairway", dlc:true},
+    {id:"ln12", name:"Sato Koda", trial:"Support and Guidance", dlc:true},
+  ]},
+  { region: "Ridgeland", shrines: [
+    {id:"ri1", name:"Zalta Wa", trial:"Two Orbs to Guide You"},
+    {id:"ri2", name:"Sheem Dagoze", trial:"Moving in Parallel"},
+    {id:"ri3", name:"Mogg Latan", trial:"Synced Swing"},
+    {id:"ri4", name:"Mijah Rokee", trial:"A Modest Test of Strength"},
+    {id:"ri5", name:"Shae Loya", trial:"Aim for the Moment"},
+    {id:"ri6", name:"Toh Yahsa", trial:"Buried Secrets"},
+    {id:"ri7", name:"Maag No'rah", trial:"Maag No'rah's Blessing"},
+    {id:"ri8", name:"Shira Gomar", trial:"Aim for Stillness", dlc:true},
+  ]},
+  { region: "Tabantha", shrines: [
+    {id:"ta1", name:"Tena Ko'sah", trial:"A Major Test of Strength"},
+    {id:"ta2", name:"Kah Okeo", trial:"Wind Guide"},
+    {id:"ta3", name:"Bareeda Naag", trial:"Cannon"},
+    {id:"ta4", name:"Akh Va'quot", trial:"Windmills"},
+    {id:"ta5", name:"Sha Warvo", trial:"Path of Hidden Winds"},
+    {id:"ta6", name:"Voo Lota", trial:"The Winding Route"},
+    {id:"ta7", name:"Noe Rajee", trial:"The Four Winds", dlc:true},
+  ]},
+  { region: "Wasteland", shrines: [
+    {id:"wa1", name:"Korsh O'hu", trial:"Korsh O'hu's Blessing"},
+    {id:"wa2", name:"Kay Noh", trial:"Power of Electricity"},
+    {id:"wa3", name:"Dako Tah", trial:"Electric Path"},
+    {id:"wa4", name:"Daqo Chisay", trial:"The Whole Picture"},
+    {id:"wa5", name:"Kema Zoos", trial:"A Delayed Puzzle"},
+    {id:"wa6", name:"Tho Kayu", trial:"Tho Kayu's Blessing"},
+    {id:"wa7", name:"Hawa Koth", trial:"The Current Solution"},
+    {id:"wa8", name:"Raqa Zunzo", trial:"Raqa Zunzo's Blessing"},
+    {id:"wa9", name:"Misae Suma", trial:"Misae Suma's Blessing"},
+    {id:"wa10", name:"Dila Maag", trial:"Dila Maag's Blessing"},
+    {id:"wa11", name:"Suma Sahma", trial:"Suma Sahma's Blessing"},
+    {id:"wa12", name:"Jee Noh", trial:"On the Move"},
+    {id:"wa13", name:"Keive Tala", trial:"Big or Small", dlc:true},
+    {id:"wa14", name:"Kihiro Moh", trial:"Inside the Box", dlc:true},
+    {id:"wa15", name:"Takama Shiri", trial:"Dual Purpose", dlc:true},
+  ]},
+  { region: "Woodland", shrines: [
+    {id:"wo1", name:"Mirro Shaz", trial:"Tempered Power"},
+    {id:"wo2", name:"Keo Ruug", trial:"Fateful Stars"},
+    {id:"wo3", name:"Kuhn Sidajj", trial:"Kuhn Sidajj's Blessing"},
+    {id:"wo4", name:"Daag Chokah", trial:"Daag Chokah's Blessing"},
+    {id:"wo5", name:"Maag Halan", trial:"Maag Halan's Blessing"},
+    {id:"wo6", name:"Ketoh Wawai", trial:"Ketoh Wawai's Blessing"},
+    {id:"wo7", name:"Monya Toma", trial:"Drawing Parabolas"},
+    {id:"wo8", name:"Rona Kachta", trial:"Rona Kachta's Blessing"},
+  ]},
+];
+
+const MEMORIES = [
+  {id:"mem1", name:"Subdued Ceremony", location:"Sacred Ground Ruins, Central Hyrule"},
+  {id:"mem2", name:"Resolve and Grief", location:"Lake Kolomo, Central Hyrule"},
+  {id:"mem3", name:"Zelda's Resentment", location:"Ancient Columns, Tabantha"},
+  {id:"mem4", name:"Blades of Yiga", location:"Kara Kara Bazaar, Gerudo Desert"},
+  {id:"mem5", name:"A Premonition", location:"Eldin Canyon, near Goronbi Lake"},
+  {id:"mem6", name:"Silent Princess", location:"Irch Plain, Ridgeland"},
+  {id:"mem7", name:"Shelter from the Storm", location:"West Necluda"},
+  {id:"mem8", name:"Father and Daughter", location:"Hyrule Castle — Zelda's Study bridge"},
+  {id:"mem9", name:"Slumbering Power", location:"Spring of Power, Akkala"},
+  {id:"mem10", name:"To Mount Lanayru", location:"Sanidin Park Ruins, Ridgeland"},
+  {id:"mem11", name:"Return of Calamity Ganon", location:"Lanayru Road – East Gate, Hateno"},
+  {id:"mem12", name:"Despair", location:"Hyrule Field, near Wetland Stable"},
+  {id:"mem13", name:"The Final Trial", location:"Ash Swamp, Dueling Peaks (unlocked after the other 12)"},
+];
+
+// Generated straight from the shrine regions so it can never drift out of sync.
+const TOWERS = DATA.map(r => ({
+  id: "tw-" + r.region.toLowerCase().replace(/\s+/g, "-"),
+  name: r.region + " Tower",
+}));
+
+const STORAGE_KEY = "botw-shrine-progress-v1";
+const MEM_STORAGE_KEY = "botw-memories-progress-v1";
+const TOWER_STORAGE_KEY = "botw-towers-progress-v1";
+const NOTES_STORAGE_KEY = "botw-shrine-notes-v1";
+const DB_PATH = "data/users/me/state";
+const DB_DOC = "progress";
+let progress = {};
+let memProgress = {};
+let towerProgress = {};
+let shrineNotes = {};
+let db = null;
+let saveTimer = null;
+let currentTab = "shrines";
+
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  progress = raw ? JSON.parse(raw) : {};
+} catch (e) { progress = {}; }
+
+try {
+  const raw = localStorage.getItem(MEM_STORAGE_KEY);
+  memProgress = raw ? JSON.parse(raw) : {};
+} catch (e) { memProgress = {}; }
+
+try {
+  const raw = localStorage.getItem(TOWER_STORAGE_KEY);
+  towerProgress = raw ? JSON.parse(raw) : {};
+} catch (e) { towerProgress = {}; }
+
+try {
+  const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+  shrineNotes = raw ? JSON.parse(raw) : {};
+} catch (e) { shrineNotes = {}; }
+
+function saveLocal() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }
+  catch (e) { /* storage unavailable, ignore */ }
+  try { localStorage.setItem(MEM_STORAGE_KEY, JSON.stringify(memProgress)); }
+  catch (e) { /* storage unavailable, ignore */ }
+  try { localStorage.setItem(TOWER_STORAGE_KEY, JSON.stringify(towerProgress)); }
+  catch (e) { /* storage unavailable, ignore */ }
+  try { localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(shrineNotes)); }
+  catch (e) { /* storage unavailable, ignore */ }
+}
+
+function idsList() {
+  const shrineIds = [];
+  DATA.forEach(r => r.shrines.forEach(s => shrineIds.push(s.id)));
+  const memIds = MEMORIES.map(m => m.id);
+  const towerIds = TOWERS.map(t => t.id);
+  return { shrineIds, memIds, towerIds };
+}
+
+function generateCode() {
+  const { shrineIds, memIds, towerIds } = idsList();
+  let bits = "";
+  shrineIds.forEach(id => { bits += progress[id] ? "1" : "0"; });
+  memIds.forEach(id => { bits += memProgress[id] ? "1" : "0"; });
+  towerIds.forEach(id => { bits += towerProgress[id] ? "1" : "0"; });
+  const padded = bits + "0".repeat((8 - (bits.length % 8)) % 8);
+  let bin = "";
+  for (let i = 0; i < padded.length; i += 8) {
+    bin += String.fromCharCode(parseInt(padded.substr(i, 8), 2));
+  }
+  let b64;
+  try { b64 = btoa(bin); } catch (e) { return ""; }
+  // URL-safe-ish and trimmed of padding for a shorter, easier-to-copy code
+  return "BOTW2-" + b64.replace(/=+$/, "");
+}
+
+function applyCode(rawCode) {
+  const code = rawCode.trim();
+  const legacy = code.startsWith("BOTW1-");
+  if (!legacy && !code.startsWith("BOTW2-")) return { ok: false, msg: "That doesn't look like a code from this tracker." };
+  const b64 = code.slice(6);
+  let bin;
+  try { bin = atob(b64); } catch (e) { return { ok: false, msg: "Couldn't read that code — check it was copied fully." }; }
+  let bits = "";
+  for (let i = 0; i < bin.length; i++) { bits += bin.charCodeAt(i).toString(2).padStart(8, "0"); }
+  const { shrineIds, memIds, towerIds } = idsList();
+  const needed = shrineIds.length + memIds.length + (legacy ? 0 : towerIds.length);
+  if (bits.length < needed) return { ok: false, msg: "That code is too short for this shrine list." };
+  shrineIds.forEach((id, i) => { progress[id] = bits[i] === "1"; });
+  memIds.forEach((id, i) => { memProgress[id] = bits[shrineIds.length + i] === "1"; });
+  if (!legacy) {
+    towerIds.forEach((id, i) => { towerProgress[id] = bits[shrineIds.length + memIds.length + i] === "1"; });
+  }
+  saveProgress();
+  render();
+  renderMemories();
+  renderTowers();
+  if (currentTab === "map") renderMap();
+  if (currentTab === "route") renderRoute();
+  updateGlobalProgress();
+  return { ok: true, legacy };
+}
+
+function refreshSyncCode() {
+  const field = document.getElementById("syncCode");
+  if (field) field.value = generateCode();
+}
+
+function saveProgress() {
+  saveLocal();
+  refreshSyncCode();
+  if (!db) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      await db.collection(DB_PATH).doc(DB_DOC).set({ progress, memProgress, towerProgress, shrineNotes, updatedAt: Date.now() });
+    } catch (e) { /* sync failed, local copy still safe */ }
+  }, 400);
+}
+
+async function initCloudSync() {
+  try {
+    const claudeDb = window.claude ? await window.claude.use("db") : null;
+    if (!claudeDb) return;
+    db = claudeDb;
+    const doc = await db.collection(DB_PATH).doc(DB_DOC).get();
+    if (doc && doc.data && (doc.data.progress || doc.data.memProgress || doc.data.towerProgress || doc.data.shrineNotes)) {
+      // Merge: cloud is source of truth once present
+      progress = doc.data.progress || {};
+      memProgress = doc.data.memProgress || {};
+      towerProgress = doc.data.towerProgress || {};
+      shrineNotes = doc.data.shrineNotes || {};
+      saveLocal();
+      refreshSyncCode();
+      render();
+      renderMemories();
+      renderTowers();
+      updateGlobalProgress();
+    } else {
+      // No cloud doc yet — seed it with whatever we have locally
+      if (Object.keys(progress).length || Object.keys(memProgress).length || Object.keys(towerProgress).length || Object.keys(shrineNotes).length) saveProgress();
+    }
+  } catch (e) { /* no cloud sync available, local storage still works */ }
+}
+
+function renderMemories() {
+  const list = document.getElementById("memoriesList");
+  list.innerHTML = "";
+  MEMORIES.forEach(m => {
+    const isDone = !!memProgress[m.id];
+    const row = document.createElement("div");
+    row.className = "shrine-row" + (isDone ? " done" : "");
+    row.innerHTML = `
+      <input type="checkbox" ${isDone ? "checked" : ""} data-id="${m.id}">
+      <div class="shrine-name-wrap">
+        <div class="shrine-name">${m.name}</div>
+        <div class="shrine-trial">${m.location}</div>
+      </div>
+    `;
+    row.querySelector("input").addEventListener("change", (e) => {
+      memProgress[m.id] = e.target.checked;
+      saveProgress();
+      row.classList.toggle("done", e.target.checked);
+      updateMemoriesHeader();
+    });
+    list.appendChild(row);
+  });
+  updateMemoriesHeader();
+}
+
+function updateMemoriesHeader() {
+  const done = MEMORIES.filter(m => memProgress[m.id]).length;
+  document.getElementById("memCount").textContent = `${done}/${MEMORIES.length}`;
+  document.getElementById("memMiniFill").style.width = (done / MEMORIES.length * 100) + "%";
+}
+
+function renderTowers() {
+  const list = document.getElementById("towersList");
+  if (!list) return;
+  list.innerHTML = "";
+  TOWERS.forEach(t => {
+    const isDone = !!towerProgress[t.id];
+    const row = document.createElement("div");
+    row.className = "shrine-row" + (isDone ? " done" : "");
+    row.innerHTML = `
+      <input type="checkbox" ${isDone ? "checked" : ""} data-id="${t.id}">
+      <div class="shrine-name-wrap">
+        <div class="shrine-name">${t.name}</div>
+      </div>
+    `;
+    row.querySelector("input").addEventListener("change", (e) => {
+      towerProgress[t.id] = e.target.checked;
+      saveProgress();
+      row.classList.toggle("done", e.target.checked);
+      updateTowersHeader();
+    });
+    list.appendChild(row);
+  });
+  updateTowersHeader();
+}
+
+function updateTowersHeader() {
+  const done = TOWERS.filter(t => towerProgress[t.id]).length;
+  document.getElementById("towerCount").textContent = `${done}/${TOWERS.length}`;
+  document.getElementById("towerMiniFill").style.width = (done / TOWERS.length * 100) + "%";
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+  document.getElementById("shrineControls").style.display = tab === "shrines" ? "flex" : "none";
+  document.getElementById("regionsContainer").style.display = tab === "shrines" ? "" : "none";
+  document.getElementById("memoriesPanel").style.display = tab === "memories" ? "" : "none";
+  document.getElementById("mapPanel").style.display = tab === "map" ? "" : "none";
+  document.getElementById("routePanel").style.display = tab === "route" ? "" : "none";
+  document.getElementById("towersPanel").style.display = tab === "towers" ? "" : "none";
+  document.querySelector(".progress-card").style.display = (tab === "map" || tab === "route") ? "none" : "";
+  document.querySelector(".sync-card").style.display = tab === "route" ? "none" : "";
+  if (tab === "map") renderMap();
+  if (tab === "route") renderRoute();
+  updateGlobalProgress();
+}
+
+document.querySelectorAll(".tab").forEach(t => {
+  t.addEventListener("click", () => switchTab(t.dataset.tab));
+});
+
+document.getElementById("resetMemBtn").addEventListener("click", () => {
+  if (confirm("Reset memories progress? This cannot be undone.")) {
+    memProgress = {};
+    saveProgress();
+    renderMemories();
+  }
+});
+
+document.getElementById("resetTowerBtn").addEventListener("click", () => {
+  if (confirm("Reset towers progress? This cannot be undone.")) {
+    towerProgress = {};
+    saveProgress();
+    renderTowers();
+  }
+});
+
+document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+  const field = document.getElementById("syncCode");
+  const msg = document.getElementById("copyMsg");
+  try {
+    await navigator.clipboard.writeText(field.value);
+    msg.textContent = "Copied!";
+  } catch (e) {
+    field.select();
+    try { document.execCommand("copy"); msg.textContent = "Copied!"; }
+    catch (e2) { msg.textContent = "Couldn't copy — select and copy manually."; }
+  }
+  setTimeout(() => { msg.textContent = ""; }, 2000);
+});
+
+document.getElementById("importToggleBtn").addEventListener("click", () => {
+  const row = document.getElementById("importRow");
+  row.style.display = row.style.display === "none" ? "flex" : "none";
+});
+
+document.getElementById("applyImportBtn").addEventListener("click", () => {
+  const input = document.getElementById("importInput");
+  const msg = document.getElementById("importMsg");
+  const result = applyCode(input.value);
+  if (result.ok) {
+    msg.style.color = "var(--accent)";
+    msg.textContent = "Loaded!";
+    input.value = "";
+  } else {
+    msg.style.color = "#d8735e";
+    msg.textContent = result.msg;
+  }
+  setTimeout(() => { msg.textContent = ""; }, 3000);
+});
+
+// Region bounding boxes (x, y, w, h) on a 100x78 canvas, tiled to roughly
+// match each region's real compass position. Shrines are scattered inside
+// their region's box using an even spiral — this groups them correctly by
+// region but is NOT traced from real in-game coordinates (no such dataset
+// was available), so treat positions within a region as approximate.
+const REGION_BOX = {
+  "Hebra":          { x: 4,  y: 2,  w: 26, h: 20 },
+  "Tabantha":       { x: 4,  y: 22, w: 20, h: 16 },
+  "Ridgeland":      { x: 24, y: 12, w: 22, h: 16 },
+  "Akkala":         { x: 66, y: 2,  w: 30, h: 20 },
+  "Eldin":          { x: 50, y: 14, w: 20, h: 16 },
+  "Lanayru":        { x: 66, y: 24, w: 24, h: 18 },
+  "Woodland":       { x: 12, y: 32, w: 20, h: 16 },
+  "Central Hyrule": { x: 38, y: 30, w: 20, h: 16 },
+  "Great Plateau":  { x: 34, y: 26, w: 12, h: 10 },
+  "Wasteland":      { x: 2,  y: 40, w: 20, h: 16 },
+  "Gerudo":         { x: 2,  y: 56, w: 20, h: 18 },
+  "Dueling Peaks":  { x: 54, y: 32, w: 20, h: 16 },
+  "Hateno":         { x: 76, y: 44, w: 22, h: 18 },
+  "Lake":           { x: 28, y: 50, w: 20, h: 16 },
+  "Faron":          { x: 44, y: 54, w: 24, h: 20 },
+};
+
+function hashStr(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; }
+  return h;
+}
+
+function spiralPoint(i, n, box, pad) {
+  // Vogel/golden-angle spiral, mapped into the box with padding.
+  const golden = 2.399963;
+  const angle = i * golden;
+  const rNorm = n > 1 ? Math.sqrt((i + 0.5) / n) : 0;
+  const cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+  const rx = (box.w / 2 - pad), ry = (box.h / 2 - pad);
+  return {
+    x: cx + Math.cos(angle) * rNorm * rx,
+    y: cy + Math.sin(angle) * rNorm * ry,
+  };
+}
+
+function renderMap() {
+  const svg = document.getElementById("hyruleMap");
+  svg.innerHTML = "";
+  const tooltip = document.getElementById("mapTooltip");
+  const wrap = document.querySelector(".map-wrap");
+
+  DATA.forEach(region => {
+    const box = REGION_BOX[region.region];
+    if (!box) return;
+    const done = regionDoneCount(region);
+    const total = region.shrines.length;
+
+    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("x", box.x);
+    rect.setAttribute("y", box.y);
+    rect.setAttribute("width", box.w);
+    rect.setAttribute("height", box.h);
+    rect.setAttribute("rx", 2.5);
+    rect.setAttribute("class", "region-box");
+    svg.appendChild(rect);
+
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    label.setAttribute("x", box.x + box.w / 2);
+    label.setAttribute("y", box.y + 3.4);
+    label.setAttribute("class", "map-label");
+    label.setAttribute("font-size", "2.6");
+    label.textContent = `${region.region} (${done}/${total})`;
+    svg.appendChild(label);
+
+    region.shrines.forEach((s, i) => {
+      const pad = 4.5;
+      const pt = spiralPoint(i, region.shrines.length, box, pad);
+      const isDone = !!progress[s.id];
+
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", pt.x);
+      dot.setAttribute("cy", pt.y);
+      const strengthMatch = s.trial.match(/(Minor|Modest|Major)\s+Test of Strength/i);
+      dot.setAttribute("r", s.dlc ? 1.3 : (strengthMatch ? 1.7 : 1.5));
+      dot.setAttribute("fill", isDone ? "#4a9d6f" : "#c85a4a");
+      if (s.dlc) dot.setAttribute("stroke", "#e8c468");
+      if (strengthMatch) {
+        dot.setAttribute("stroke", "#2a2a2a");
+        dot.setAttribute("stroke-width", "0.5");
+      }
+      if (OUTDOOR_BALL_SHRINES.has(s.id)) {
+        dot.setAttribute("stroke", "#3d7ea6");
+        dot.setAttribute("stroke-width", "0.7");
+        dot.setAttribute("r", 1.9);
+      }
+      dot.setAttribute("class", "shrine-dot map-region");
+
+      dot.addEventListener("mouseenter", () => {
+        tooltip.style.display = "block";
+        tooltip.innerHTML = `<b>${s.name}</b>${strengthTagHtml(s.trial)}${outdoorBallTagHtml(s.id)} — ${s.trial}${s.dlc ? " (DLC)" : ""}<br><span style="color:var(--text-dim)">tap to ${isDone ? "un-check" : "check off"}</span>`;
+      });
+      dot.addEventListener("mousemove", (e) => {
+        const r = wrap.getBoundingClientRect();
+        tooltip.style.left = (e.clientX - r.left) + "px";
+        tooltip.style.top = (e.clientY - r.top) + "px";
+      });
+      dot.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+
+      dot.addEventListener("click", () => {
+        progress[s.id] = !progress[s.id];
+        saveProgress();
+        render();
+        renderMap();
+        updateGlobalProgress();
+      });
+
+      svg.appendChild(dot);
+    });
+  });
+}
+
+function regionCenter(box) { return { x: box.x + box.w / 2, y: box.y + box.h / 2 }; }
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+function orderShrinesInRegion(region) {
+  const remaining = region.shrines.filter(s => !progress[s.id]);
+  if (remaining.length <= 1) return remaining;
+  const box = REGION_BOX[region.region];
+  const coords = {};
+  region.shrines.forEach((s, i) => { coords[s.id] = spiralPoint(i, region.shrines.length, box, 4.5); });
+  let unvisited = remaining.slice();
+  const order = [unvisited.shift()];
+  while (unvisited.length) {
+    const last = coords[order[order.length - 1].id];
+    unvisited.sort((a, b) => dist(last, coords[a.id]) - dist(last, coords[b.id]));
+    order.push(unvisited.shift());
+  }
+  return order;
+}
+
+function computeRegionRoute() {
+  const remainingRegions = DATA.filter(r => r.shrines.some(s => !progress[s.id]));
+  if (!remainingRegions.length) return [];
+  let start = remainingRegions.find(r => r.region === "Great Plateau") || remainingRegions[0];
+  let unvisited = remainingRegions.slice();
+  const order = [];
+  let current = start;
+  while (unvisited.length) {
+    unvisited = unvisited.filter(r => r !== current);
+    order.push(current);
+    if (!unvisited.length) break;
+    const curCenter = regionCenter(REGION_BOX[current.region]);
+    unvisited.sort((a, b) =>
+      dist(curCenter, regionCenter(REGION_BOX[a.region])) - dist(curCenter, regionCenter(REGION_BOX[b.region]))
+    );
+    current = unvisited[0];
+  }
+  return order;
+}
+
+function renderRoute() {
+  const listEl = document.getElementById("routeList");
+  const summaryEl = document.getElementById("routeSummary");
+  if (!listEl) return;
+  listEl.innerHTML = "";
+  const regionOrder = computeRegionRoute();
+  const totalRemaining = regionOrder.reduce((sum, r) => sum + r.shrines.filter(s => !progress[s.id]).length, 0);
+
+  if (!totalRemaining) {
+    summaryEl.textContent = "Every shrine is checked off — nothing left to route!";
+    return;
+  }
+  summaryEl.textContent = `${totalRemaining} shrine${totalRemaining === 1 ? "" : "s"} left across ${regionOrder.length} region${regionOrder.length === 1 ? "" : "s"}.`;
+
+  let counter = 1;
+  regionOrder.forEach(region => {
+    const ordered = orderShrinesInRegion(region);
+    if (!ordered.length) return;
+    const block = document.createElement("div");
+    block.className = "route-region";
+    block.innerHTML = `<div class="route-region-title">${region.region} <span class="region-count">(${ordered.length} left)</span></div>`;
+    ordered.forEach(s => {
+      const row = document.createElement("div");
+      row.className = "route-row";
+      row.innerHTML = `
+        <div class="route-num">${counter}</div>
+        <input type="checkbox" data-id="${s.id}">
+        <div class="shrine-name-wrap">
+          <div class="shrine-name">${s.name}${s.dlc ? '<span class="shrine-dlc">DLC</span>' : ''}${strengthTagHtml(s.trial)}${outdoorBallTagHtml(s.id)}</div>
+          <div class="shrine-trial">${s.trial}</div>
+        </div>
+        <div class="note-box"><textarea placeholder="Note...">${escapeHtml(shrineNotes[s.id] || "")}</textarea></div>
+      `;
+      const noteBox = row.querySelector(".note-box");
+      const textarea = noteBox.querySelector("textarea");
+      let routeNoteTimer = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(routeNoteTimer);
+        routeNoteTimer = setTimeout(() => {
+          const val = textarea.value.trim();
+          if (val) { shrineNotes[s.id] = val; } else { delete shrineNotes[s.id]; }
+          saveProgress();
+        }, 400);
+      });
+      row.querySelector("input[type=checkbox]").addEventListener("change", (e) => {
+        progress[s.id] = e.target.checked;
+        saveProgress();
+        render();
+        renderRoute();
+        updateGlobalProgress();
+      });
+      counter++;
+      block.appendChild(row);
+    });
+    listEl.appendChild(block);
+  });
+}
+
+const totalShrines = DATA.reduce((sum, r) => sum + r.shrines.length, 0);
+const container = document.getElementById("regionsContainer");
+
+function regionDoneCount(region) {
+  return region.shrines.filter(s => progress[s.id]).length;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+function strengthTagHtml(trial) {
+  const m = trial.match(/(Minor|Modest|Major)\s+Test of Strength(\+)?/i);
+  if (!m) return "";
+  const level = m[1];
+  const cls = "strength-" + level.toLowerCase();
+  const plus = m[2] ? "+" : "";
+  return `<span class="strength-tag ${cls}">⚔ ${level}${plus}</span>`;
+}
+
+// Shrines opened by rolling a snowball outside into a Giant Stone Door —
+// no puzzle inside, just a straight walk to the monk once the door's open.
+const OUTDOOR_BALL_SHRINES = new Set(["he3", "he10"]);
+function outdoorBallTagHtml(id) {
+  return OUTDOOR_BALL_SHRINES.has(id)
+    ? `<span class="outdoor-ball-tag">🥌 Outdoor Ball</span>`
+    : "";
+}
+
+function render() {
+  container.innerHTML = "";
+  const search = document.getElementById("searchBox").value.trim().toLowerCase();
+  const filter = document.getElementById("filterSelect").value;
+
+  DATA.forEach((region, idx) => {
+    const done = regionDoneCount(region);
+    const total = region.shrines.length;
+    const div = document.createElement("div");
+    div.className = "region";
+    div.id = "region-" + idx;
+
+    const hasDlc = region.shrines.some(s => s.dlc);
+
+    div.innerHTML = `
+      <div class="region-head" data-idx="${idx}">
+        <div class="region-title">${region.region}${hasDlc ? '<span class="dlc-tag">DLC</span>' : ''}</div>
+        <div class="region-meta">
+          <span class="region-count">${done}/${total}</span>
+          <span class="chev">▶</span>
+        </div>
+      </div>
+      <div class="region-mini-bar"><div class="region-mini-fill" style="width:${total ? (done/total*100) : 0}%"></div></div>
+      <div class="shrine-list"></div>
+    `;
+
+    const list = div.querySelector(".shrine-list");
+    let visibleCount = 0;
+    region.shrines.forEach(s => {
+      const isDone = !!progress[s.id];
+      const matchesSearch = !search || s.name.toLowerCase().includes(search) || s.trial.toLowerCase().includes(search);
+      let matchesFilter = true;
+      if (filter === "undone") matchesFilter = !isDone;
+      else if (filter === "done") matchesFilter = isDone;
+      else if (filter === "dlc") matchesFilter = !!s.dlc;
+
+      const visible = matchesSearch && matchesFilter;
+      if (visible) visibleCount++;
+
+      const row = document.createElement("div");
+      row.className = "shrine-row" + (isDone ? " done" : "") + (visible ? "" : " hidden-filter");
+      row.innerHTML = `
+        <input type="checkbox" ${isDone ? "checked" : ""} data-id="${s.id}">
+        <div class="shrine-name-wrap">
+          <div class="shrine-name">${s.name}${s.dlc ? '<span class="shrine-dlc">DLC</span>' : ''}${strengthTagHtml(s.trial)}${outdoorBallTagHtml(s.id)}</div>
+          <div class="shrine-trial">${s.trial}</div>
+        </div>
+        <div class="note-box"><textarea placeholder="Note...">${escapeHtml(shrineNotes[s.id] || "")}</textarea></div>
+      `;
+      const noteBox = row.querySelector(".note-box");
+      const textarea = noteBox.querySelector("textarea");
+      let noteTimer = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => {
+          const val = textarea.value.trim();
+          if (val) { shrineNotes[s.id] = val; } else { delete shrineNotes[s.id]; }
+          saveProgress();
+        }, 400);
+      });
+      row.querySelector("input").addEventListener("change", (e) => {
+        progress[s.id] = e.target.checked;
+        saveProgress();
+        row.classList.toggle("done", e.target.checked);
+        updateRegionHeader(div, region);
+        updateGlobalProgress();
+      });
+      list.appendChild(row);
+    });
+
+    if (search || filter !== "all") {
+      if (visibleCount === 0) { div.style.display = "none"; } else { div.style.display = ""; div.classList.add("open"); }
+    } else {
+      div.style.display = "";
+    }
+
+    div.querySelector(".region-head").addEventListener("click", () => {
+      div.classList.toggle("open");
+    });
+
+    container.appendChild(div);
+  });
+}
+
+function updateRegionHeader(div, region) {
+  const done = regionDoneCount(region);
+  const total = region.shrines.length;
+  div.querySelector(".region-count").textContent = `${done}/${total}`;
+  div.querySelector(".region-mini-fill").style.width = (total ? (done/total*100) : 0) + "%";
+}
+
+function updateGlobalProgress() {
+  let done, total;
+  if (currentTab === "memories") {
+    done = MEMORIES.filter(m => memProgress[m.id]).length;
+    total = MEMORIES.length;
+  } else if (currentTab === "towers") {
+    done = TOWERS.filter(t => towerProgress[t.id]).length;
+    total = TOWERS.length;
+  } else {
+    done = Object.values(progress).filter(Boolean).length;
+    total = totalShrines;
+  }
+  document.getElementById("countText").textContent = `${done} / ${total}`;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById("pctText").textContent = pct + "%";
+  document.getElementById("barFill").style.width = pct + "%";
+}
+
+document.getElementById("searchBox").addEventListener("input", render);
+document.getElementById("filterSelect").addEventListener("change", render);
+document.getElementById("expandAllBtn").addEventListener("click", () => {
+  document.querySelectorAll(".region").forEach(r => r.classList.add("open"));
+});
+document.getElementById("collapseAllBtn").addEventListener("click", () => {
+  document.querySelectorAll(".region").forEach(r => r.classList.remove("open"));
+});
+
+document.getElementById("jumpNextBtn").addEventListener("click", () => {
+  switchTab("shrines");
+  const regionOrder = computeRegionRoute();
+  if (!regionOrder.length) { alert("Everything is checked off — nice work!"); return; }
+  const region = regionOrder[0];
+  const ordered = orderShrinesInRegion(region);
+  const target = ordered[0];
+  const idx = DATA.indexOf(region);
+
+  document.getElementById("searchBox").value = "";
+  document.getElementById("filterSelect").value = "all";
+  render();
+
+  const div = document.getElementById("region-" + idx);
+  if (div) {
+    document.querySelectorAll(".region").forEach(r => r.classList.remove("open"));
+    div.classList.add("open");
+  }
+  setTimeout(() => {
+    const checkbox = document.querySelector(`.shrine-row input[data-id="${target.id}"]`);
+    const row = checkbox ? checkbox.closest(".shrine-row") : null;
+    if (row) {
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      row.style.outline = "2px solid var(--accent)";
+      row.style.outlineOffset = "2px";
+      setTimeout(() => { row.style.outline = ""; row.style.outlineOffset = ""; }, 2200);
+    }
+  }, 60);
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Reset all shrine progress? This cannot be undone.")) {
+    progress = {};
+    saveProgress();
+    render();
+    updateGlobalProgress();
+  }
+});
+
+const THEME_KEY = "botw-theme-v1";
+const THEME_CYCLE = ["dark", "light", "amber"];
+const THEME_LABEL = { dark: "🎨 Dark", light: "🎨 Light", amber: "🎨 Amber" };
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  const btn = document.getElementById("themeBtn");
+  if (btn) btn.textContent = THEME_LABEL[t] || "🎨 Theme";
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignore */ }
+}
+
+(function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
+  applyTheme(THEME_CYCLE.includes(saved) ? saved : "dark");
+})();
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme") || "dark";
+  const next = THEME_CYCLE[(THEME_CYCLE.indexOf(current) + 1) % THEME_CYCLE.length];
+  applyTheme(next);
+});
+
+render();
+renderMemories();
+renderTowers();
+updateGlobalProgress();
+refreshSyncCode();
+initCloudSync();
+</script>
+</body>
+</html>
